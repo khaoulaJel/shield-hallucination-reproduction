@@ -1,0 +1,4 @@
+{"caption_rows": 500, "captions_sha256": "3b8fe428f352af8b94c42a85b7bf978f00c58cc461cfed862c62f17b5b34f22e", "image_names_sha256": "28c4fd72da704afe6ab070d3d299712f8ea05c28f1b0d3d3dc8a7eff6e824e94", "images": 500, "images_decoded": false, "labels": {"no": 1500, "yes": 1500}, "labels_sha256": "ac25245170b975a5bdf9080b23fd431dfe6be458bc038259c1f4f09a6bef7994", "questions": 3000, "split": "random"}
+Precision: 0.9428571428571428, Recall: 0.858, F1: 0.8984293193717278, Accuracy: 0.903
+yes: 0.455
+unknow: 0.0

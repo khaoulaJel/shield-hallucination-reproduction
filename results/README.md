@@ -1,11 +1,11 @@
 # Reproduced results
 
-**Status on December 14, 2026**. The Random smoke successfully generated and aligned 12 answers per method. No complete model run has been evaluated yet.
+**Status on December 14, 2026**. Random is complete for both methods with 3,000 newly generated predictions per method and seed 42. Popular and Adversarial have been submitted.
 
 | POPE COCO split | Vanilla LLaVA-1.5 7B | Full SHIELD |
 |---|---|---|
-| Random | Pending full run | Pending full run |
-| Popular | Pending full run | Pending full run |
-| Adversarial | Pending full run | Pending full run |
+| [Random](random/REPORT.md) | 83.80% accuracy, 81.99% F1 | 90.30% accuracy, 89.84% F1 |
+| Popular | Submitted | Submitted |
+| Adversarial | Submitted | Submitted |
 
-For each completed pair, this directory will contain the official metrics JSONs, paired-error analysis and comparison with the published scores. Use the run's provenance, package, GPU, command and timing records to identify the experiment. Preserve the original raw answers and logs on persistent storage. Include the small prediction JSONLs and a copy of relevant logs with machine paths, account identifiers and credentials removed when sharing evidence. Check hashes against the metrics and share through the private repository or an approved archive so readers can access the results independently of the cluster. [Evaluation and interpretation](../METHOD.md) · [Published reference values](../reference/table3.csv)
+The Random directory contains [comparison tables](random/comparison.md), [paired errors and examples](random/paired-errors.md), and the [vanilla](random/vanilla) and [SHIELD](random/shield) evidence directories. Each method's directory includes its byte-for-byte raw predictions, official metrics, provenance, package versions, evaluation log and inference summary. The inference summaries replace the absolute cluster path with a project placeholder. The full logs are preserved in the original run archive. [Evaluation and interpretation](../METHOD.md) · [Published reference values](../reference/table3.csv)

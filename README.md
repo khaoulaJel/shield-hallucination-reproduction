@@ -6,7 +6,7 @@ Does the released, complete SHIELD method improve positive-class F1 and accuracy
 
 ## Status
 
-December 14, 2026. Both checkpoints and all 500 original COCO images are staged on RWTH CLAIX-2023. The two-method GPU smoke completed successfully. [Reproduced results](results/README.md) will be added after the full benchmark runs, and the [progress log](PROGRESS.md) records setup and validation.
+December 14, 2026. Both methods completed all 3,000 Random questions on RWTH CLAIX-2023. SHIELD improved accuracy by 6.50 percentage points and positive-class F1 by 7.86 percentage points on this split. The Popular and Adversarial jobs have been submitted. [Reproduced results](results/README.md) · [Progress log](PROGRESS.md)
 
 ## Start here
 
