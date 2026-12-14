@@ -1,16 +1,25 @@
-# SHIELD reproduction
+# Reproducing SHIELD on POPE COCO
 
 Does the released, complete SHIELD method improve positive-class F1 and accuracy over unmodified LLaVA-1.5 7B on POPE COCO without training? The first target is the complete Random split. Popular and Adversarial follow once that paired run is validated. The published Random gains are 9.8 percentage points in F1 and 8.1 in accuracy. [Paper, Table 3](https://arxiv.org/pdf/2510.16596v2#page=8)
 
-[Published values](reference/table3.csv) reproduce all 32 LLaVA entries from Table 3, including the printed averages. The paper calls SHIELD “Ours.” The literature context is inference-time mitigation in multimodal models. [Kehkashan et al. review](https://link.springer.com/article/10.1007/s10462-026-11759-4)
+[Published values](reference/table3.csv) transcribe all 32 LLaVA entries from Table 3, including the printed averages. The paper calls SHIELD “Ours.” The literature context is inference-time mitigation in multimodal models. [Kehkashan et al. review](https://link.springer.com/article/10.1007/s10462-026-11759-4)
 
 ## Status
 
-December 14, 2026. The published values, released labels and caption coverage are verified. The official evaluator passed a synthetic validation run. Model predictions and experimental scores are pending. See [progress](PROGRESS.md) and the [technical walkthrough](METHOD.md).
+December 14, 2026. Both checkpoints and all 500 original COCO images are staged on RWTH CLAIX-2023. The first GPU smoke is queued. [Reproduced results](results/README.md) will be added after the full benchmark runs, and the [progress log](PROGRESS.md) records the setup and Slurm jobs.
+
+## Start here
+
+| If you want to | Read |
+|---|---|
+| Understand the claim, baseline and implementation choices | [Method and evaluation](METHOD.md) |
+| See the authors' target numbers | [Published Table 3 values](reference/table3.csv) |
+| Set up or submit jobs on RWTH | [RWTH instructions](RWTH.md) |
+| Check what has been run and validated | [Progress](PROGRESS.md) and [reproduced results](results/README.md) |
 
 ## Set up the GPU host
 
-Use Linux, Python 3.10 and one NVIDIA GPU. Prefer the authors' RTX A6000 48 GB or comparable hardware for the first smoke. A 24 GiB card is an unverified option. The paper reports 18.17 GB for SHIELD on CHAIR, and POPE peak memory must be measured. Allow 40–60 GB of persistent storage for checkpoints, dependencies, inputs and run files. The 6 GB full COCO archive is optional when the exact 500 images are staged individually. [Paper, §§4.1 and 4.4](https://arxiv.org/pdf/2510.16596v2#page=10)
+Use Linux, Python 3.10 and one NVIDIA GPU per method. The authors used an RTX A6000 48 GB. This reproduction is staged for an H100 on RWTH. The paper reports a peak of 18.17 GB for SHIELD on CHAIR. Allow 40–60 GB of persistent storage for checkpoints, dependencies, inputs and run files. The setup downloads the 500 required COCO images individually. [SHIELD paper, §§4.1 and 4.4](https://arxiv.org/pdf/2510.16596v2#page=10)
 
 From the reproduction repository root, run:
 
@@ -22,13 +31,18 @@ This checks out the public upstream at `0a60786da6a6e52c15babc9501984df7eb05a166
 
 Setup downloads the pinned LLaVA-1.5 7B checkpoint and verifies the CLIP revision before enabling offline inference. These public revisions were verified on December 14. [LLaVA revision](https://huggingface.co/liuhaotian/llava-v1.5-7b/tree/4481d270cc22fd5c4d1bb5df129622006ccd9234) · [CLIP revision](https://huggingface.co/openai/clip-vit-large-patch14-336/tree/ce19dc912ca5cd21c8a653c79e251e808ccabcd1)
 
-## Run the author's launcher
+## Run the authors' launcher
 
 Use a GPU allocation. Each method runs in a fresh process. The extra script invokes the released launcher and records its command, runtime, raw answers and package versions. The smoke checks the first 12 questions against the original file and verifies nonempty generated answers. Review both smoke logs before starting the full Random pair. The evaluator runs only on full splits.
 
 ```bash
 bash run_pope.sh smoke random vanilla
 bash run_pope.sh smoke random shield
+```
+
+Once both smoke runs pass, submit vanilla and SHIELD as independent jobs on a cluster so the scheduler can run them concurrently. On a single allocated GPU, run them in sequence.
+
+```bash
 bash run_pope.sh full random vanilla
 bash run_pope.sh full random shield
 ```
@@ -52,6 +66,8 @@ python compare_pope.py --pair \
 - `reference/table3.csv` contains published percentages.
 - `environment-pope.txt` defines the POPE Python environment.
 - `patches/pope-run.patch` adds the vanilla switch, smoke limit and output routing to the pinned launcher.
-- `check_pope.py` validates inputs and records official evaluation metrics.
+- `prepare_pope.sh` stages the environment and data, and `run_pope.sh` runs one method on one split.
+- `check_pope.py` validates inputs and records official evaluation metrics. `compare_pope.py` compares completed pairs with Table 3.
+- `results/` is reserved for verified full-run metrics and comparisons.
 - `METHOD.md` and `PROGRESS.md` document the method, discrepancies, study status and remaining work.
 - Local checkout, weights, images and run outputs are Git-ignored. Preserve raw predictions and logs with the run on persistent storage.
