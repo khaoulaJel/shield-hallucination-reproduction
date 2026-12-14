@@ -1,6 +1,6 @@
 # Reproduced results
 
-**Status on December 14, 2026**. No complete model run has been evaluated yet. The current milestone is the Random smoke on 12 questions per method. Scores from that subset are excluded from the replication results.
+**Status on December 14, 2026**. The Random smoke successfully generated and aligned 12 answers per method. No complete model run has been evaluated yet.
 
 | POPE COCO split | Vanilla LLaVA-1.5 7B | Full SHIELD |
 |---|---|---|

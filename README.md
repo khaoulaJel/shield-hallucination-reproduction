@@ -6,7 +6,7 @@ Does the released, complete SHIELD method improve positive-class F1 and accuracy
 
 ## Status
 
-December 14, 2026. Both checkpoints and all 500 original COCO images are staged on RWTH CLAIX-2023. The first GPU smoke is queued. [Reproduced results](results/README.md) will be added after the full benchmark runs, and the [progress log](PROGRESS.md) records the setup and Slurm jobs.
+December 14, 2026. Both checkpoints and all 500 original COCO images are staged on RWTH CLAIX-2023. The two-method GPU smoke completed successfully. [Reproduced results](results/README.md) will be added after the full benchmark runs, and the [progress log](PROGRESS.md) records setup and validation.
 
 ## Start here
 
