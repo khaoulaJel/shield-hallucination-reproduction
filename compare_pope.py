@@ -49,8 +49,8 @@ def main():
 
     print("# POPE COCO reproduction comparison")
     print()
-    print("| Split | Metric | Vanilla published | Vanilla reproduced | Vanilla difference (pp) |"
-          " SHIELD published | SHIELD reproduced | SHIELD difference (pp) |"
+    print("| Split | Metric | Vanilla published | Vanilla reproduced | Vanilla signed (absolute) pp |"
+          " SHIELD published | SHIELD reproduced | SHIELD signed (absolute) pp |"
           " Published gain (pp) | Reproduced gain (pp) | Gain difference (pp) |")
     print("|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
     for split in (*SPLITS, "average"):
@@ -64,22 +64,25 @@ def main():
             shield_ref = reference[split, "shield", metric]
             base = mean(vanilla[metric] for vanilla, _ in runs) * 100
             shield = mean(shield[metric] for _, shield in runs) * 100
+            base_difference = base - base_ref
+            shield_difference = shield - shield_ref
             published_gain = shield_ref - base_ref
             reproduced_gain = shield - base
             print(f"| {split.title()} | {metric} | {base_ref:.1f}% | {base:.2f}% |"
-                  f" {base - base_ref:+.2f} | {shield_ref:.1f}% | {shield:.2f}% |"
-                  f" {shield - shield_ref:+.2f} | {published_gain:+.2f} |"
+                  f" {base_difference:+.2f} ({abs(base_difference):.2f}) | {shield_ref:.1f}% | {shield:.2f}% |"
+                  f" {shield_difference:+.2f} ({abs(shield_difference):.2f}) | {published_gain:+.2f} |"
                   f" {reproduced_gain:+.2f} | {reproduced_gain - published_gain:+.2f} |")
     print()
-    print("| Split | Method | Questions | Precision | Recall | Yes-rate | TP | FP | TN | FN |"
+    print("| Split | Method | Questions | Precision | Recall | Yes-rate | TP | FP | TN | FN | FPR | FNR |"
           " Outside one-word yes/no |")
-    print("|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
+    print("|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
     for split in SPLITS:
         for run in pairs.get(split, ()):
             print(f"| {split.title()} | {run['method']} | {run['questions']} |"
                   f" {run['precision']:.2%} | {run['recall']:.2%} | {run['yes_proportion']:.2%} |"
                   f" {run['true_pos']} | {run['false_pos']} | {run['true_neg']} |"
-                  f" {run['false_neg']} | {run['outside_one_word_yes_no']} |")
+                  f" {run['false_neg']} | {run['false_pos'] / 1500:.2%} |"
+                  f" {run['false_neg'] / 1500:.2%} | {run['outside_one_word_yes_no']} |")
     print()
     for split in SPLITS:
         if split in pairs:

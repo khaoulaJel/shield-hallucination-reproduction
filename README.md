@@ -61,13 +61,15 @@ python compare_pope.py --pair \
     runs/full/random/shield/seed-42/attempt-1/metrics.json > runs/random-comparison.md
 ```
 
+Use `paired_errors.py` with the same two raw predictions files and their official metrics JSONs to audit question-level corrections, regressions and persistent errors. It requires matching file hashes, 3,000 aligned questions and agreement with the official confusion counts. See `python paired_errors.py --help`.
+
 ## Repository contents
 
 - `reference/table3.csv` contains published percentages.
 - `environment-pope.txt` defines the POPE Python environment.
 - `patches/pope-run.patch` adds the vanilla switch, smoke limit and output routing to the pinned launcher.
 - `prepare_pope.sh` stages the environment and data, and `run_pope.sh` runs one method on one split.
-- `check_pope.py` validates inputs and records official evaluation metrics. `compare_pope.py` compares completed pairs with Table 3.
+- `check_pope.py` validates inputs and records official evaluation metrics. `compare_pope.py` compares completed pairs with Table 3. `paired_errors.py` analyzes individual question outcomes.
 - `results/` is reserved for verified full-run metrics and comparisons.
 - `METHOD.md` and `PROGRESS.md` document the method, discrepancies, study status and remaining work.
 - Local checkout, weights, images and run outputs are Git-ignored. Preserve raw predictions and logs with the run on persistent storage.

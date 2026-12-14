@@ -19,6 +19,18 @@ def sha256(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def aligned_predictions(labels, path):
+    predictions = read_jsonl(path)
+    if len(predictions) != len(labels):
+        raise SystemExit(f"Expected {len(labels)} predictions, got {len(predictions)} in {path.name}")
+    for label, pred in zip(labels, predictions):
+        expected = (label["question_id"], label["image"], label["text"])
+        actual = (pred["question_id"], pred["image"], pred["prompt"])
+        if expected != actual or not isinstance(pred["text"], str):
+            raise SystemExit(f"Mismatched prediction for question {label['question_id']} in {path.name}")
+    return predictions
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("upstream", type=Path)
@@ -73,14 +85,7 @@ def main():
 
     if args.smoke is not None:
         labels = labels[:args.smoke]
-    predictions = read_jsonl(args.predictions)
-    if len(predictions) != len(labels):
-        raise SystemExit(f"Expected {len(labels)} predictions, got {len(predictions)}")
-    for label, pred in zip(labels, predictions):
-        expected = (label["question_id"], label["image"], label["text"])
-        actual = (pred["question_id"], pred["image"], pred["prompt"])
-        if expected != actual or not isinstance(pred["text"], str):
-            raise SystemExit(f"Mismatched prediction for question {label['question_id']}")
+    predictions = aligned_predictions(labels, args.predictions)
 
     if args.smoke is not None:
         if any(not pred["text"].strip() for pred in predictions):
@@ -109,6 +114,8 @@ def main():
             not re.fullmatch(r"(yes|no)[.!?]?", row["text"].strip().lower())
             for row in predictions
         ),
+        "false_positive_rate": official["false_pos"] / counts["no"],
+        "false_negative_rate": official["false_neg"] / counts["yes"],
     }
     for metric in ("accuracy", "f1"):
         published = float(reference[f"{metric}_pct"])

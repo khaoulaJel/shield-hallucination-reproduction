@@ -1,5 +1,7 @@
 /upstream-source.zip
 /shield-rwth.tar.gz
+/shield-rwth-production.tar.gz
+/.reproduction-commit
 /upstream/
 /data/
 /models/

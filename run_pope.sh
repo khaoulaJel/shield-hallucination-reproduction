@@ -13,6 +13,12 @@ case "$method" in vanilla|shield) ;; *) exit 2 ;; esac
 
 root=$(cd -- "$(dirname -- "$0")" && pwd)
 up="$root/upstream/SHIELD"
+reproduction_commit=${POPE_REPRO_COMMIT:-}
+if [[ -d "$root/.git" || -f "$root/.git" ]]; then
+    reproduction_commit=$(git -C "$root" rev-parse HEAD)
+elif [[ -r "$root/.reproduction-commit" ]]; then
+    reproduction_commit=$(<"$root/.reproduction-commit")
+fi
 if [[ -x "$root/.venv/bin/python" ]]; then
     export PATH="$root/.venv/bin:$PATH"
 fi
@@ -32,6 +38,22 @@ export POPE_VANILLA=0
 if [[ "$method" == vanilla ]]; then export POPE_VANILLA=1; fi
 unset POPE_LIMIT
 if [[ "$stage" == smoke ]]; then export POPE_LIMIT=12; fi
+{
+    printf 'reproduction_commit=%s\n' "${reproduction_commit:-unspecified archive}"
+    printf 'upstream_commit=%s\n' "$(git rev-parse HEAD)"
+    printf 'dataset=POPE COCO 2014 validation\nsplit=%s\nmethod=%s\nstage=%s\nseed=%s\nattempt=%s\n' \
+        "$split" "$method" "$stage" "$seed" "$attempt"
+    printf 'cuda_visible_devices=%s\n' "${CUDA_VISIBLE_DEVICES:-0}"
+    printf 'llava_revision=%s\n' "$(basename "$(readlink -f "$root/models/llava-v1.5-7b")")"
+    printf 'clip_cache_revision='
+    cat "$HF_HUB_CACHE/models--openai--clip-vit-large-patch14-336/refs/main"
+    printf '\n'
+    (cd "$root" && sha256sum patches/pope-run.patch run_pope.sh check_pope.py)
+    sha256sum experiments/scripts/llava1.5_pope_coco.bash \
+        experiments/eval/object_hallucination_vqa_llava.py experiments/eval/eval_pope.py \
+        "experiments/data/POPE/coco/coco_pope_$split.json" \
+        experiments/first_cap/llava15_coco_pope_first_caption.jsonl
+} > "$run/provenance.txt"
 nvidia-smi > "$run/gpu.txt"
 python -m pip freeze > "$run/packages.txt"
 { time bash -x experiments/scripts/llava1.5_pope_coco.bash \
