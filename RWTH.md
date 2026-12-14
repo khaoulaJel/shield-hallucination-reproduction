@@ -2,6 +2,8 @@
 
 Use the Rocky 9 login node to stage the repository and submit Slurm jobs. Put the checkout, cached weights and original images in `$HPCWORK`. The default example uses the personal allocation. Add `-A <project>` only if RWTH assigned an eligible account. [Login-node limits](https://help.itc.rwth-aachen.de/service/rhr4fjjutttf/article/0a23d513f31b4cf1849986aaed475789/) · [Storage](https://help.itc.rwth-aachen.de/en/service/rhr4fjjutttf/article/da307ec2c60940b29bd42ac483fc3ea7/) · [Partitions](https://help.itc.rwth-aachen.de/service/rhr4fjjutttf/article/9108f4a6f43c40a3a168919afd36839d/)
 
+RWTH lists 96 GB of GPU memory per H100 on CLAIX-2023. The paper reports a peak of 18.17 GB for SHIELD on CHAIR with LLaVA-1.5 7B. One H100 is the planned allocation per method. The smoke records the assigned GPU and checks that the released CUDA 11.8 software stack runs both methods. Slurm's `--mem` requests host RAM. [CLAIX-2023 hardware](https://www.itc.rwth-aachen.de/go/id/bgjoql?lidx=1) · [Paper, Table 8](https://arxiv.org/pdf/2510.16596v2#page=10) · [NVIDIA CUDA 11.8](https://docs.nvidia.com/cuda/cuda-features-archive/#cuda-11-8)
+
 From an authenticated RWTH shell:
 
 ```bash
