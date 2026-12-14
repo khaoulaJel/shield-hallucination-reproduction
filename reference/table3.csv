@@ -1,0 +1,17 @@
+split,method,accuracy_pct,f1_pct
+random,vanilla,83.2,81.3
+random,vcd,87.7,87.1
+random,opera,89.1,89.0
+random,shield,91.3,91.1
+popular,vanilla,81.8,80.0
+popular,vcd,85.3,85.0
+popular,opera,86.0,86.3
+popular,shield,87.4,87.6
+adversarial,vanilla,78.9,77.5
+adversarial,vcd,80.8,81.3
+adversarial,opera,79.1,80.9
+adversarial,shield,82.5,83.6
+average,vanilla,81.3,79.6
+average,vcd,84.6,84.4
+average,opera,84.7,85.4
+average,shield,87.0,87.4

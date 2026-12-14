@@ -1,0 +1,13 @@
+/upstream-source.zip
+/upstream/archive/
+/data/
+/models/
+/runs/
+/evidence/drafts/
+/.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.pem
+*.key
