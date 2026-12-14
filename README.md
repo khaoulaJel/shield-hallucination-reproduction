@@ -39,6 +39,14 @@ The GPU can be monitored in a second terminal with `nvidia-smi`, and `tail -f` f
 
 Use `--gt_files` and `--gen_files` if invoking the official evaluator directly. `check_pope.py` checks exact row alignment and invokes that evaluator unchanged. It captures the official confusion counts and signed and absolute differences from the published values. See [METHOD.md](METHOD.md) for interpretation.
 
+Generate the comparison as soon as the first pair finishes. Include one `--pair` per split to add the three-split average when all three pairs are ready.
+
+```bash
+python compare_pope.py --pair \
+    runs/full/random/vanilla/seed-42/attempt-1/metrics.json \
+    runs/full/random/shield/seed-42/attempt-1/metrics.json > runs/random-comparison.md
+```
+
 ## Repository contents
 
 - `reference/table3.csv` contains published percentages.

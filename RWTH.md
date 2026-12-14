@@ -39,3 +39,14 @@ sbatch -p c23g --gres=gpu:1 -c 4 --mem=32G -t 00:30:00 \
 Use `squeue --me` for queue state, `tail -f runs/slurm/<job-log>` for live execution and `sacct -j <job-id> --format=JobID,JobName,State,Elapsed,ExitCode,MaxRSS` once the job starts or finishes. MaxRSS describes host RAM. GPU memory comes from GPU monitoring or scheduler accounting if available. The smoke should write 12 aligned answers for each method. Verify the logs and estimate the full wall time from measured throughput before requesting longer jobs. [RWTH job management](https://help.itc.rwth-aachen.de/service/rhr4fjjutttf/article/85b21b312bfb48b290043083d2a34b8f/)
 
 Submit the two complete Random jobs with `bash run_pope.sh full random vanilla` and `bash run_pope.sh full random shield` as the Slurm payloads, using one H100 per job. Specify wall time using measured smoke throughput and allowance for model loading and per-image variation. Preserve interrupted outputs. Rerun a failed comparison with a new attempt number. A pair is complete only when both evaluations report 3,000 aligned predictions and produce metrics JSON.
+
+Submit both jobs in the same step so Slurm can start either independently. Each uses its own output directory. Use separate elapsed-time estimates for the two methods.
+
+```bash
+sbatch -p c23g --gres=gpu:1 -c 4 --mem=32G -t "$VANILLA_TIME" \
+    -J pope-random-vanilla -o 'runs/slurm/%x-%j.log' \
+    --wrap='bash run_pope.sh full random vanilla'
+sbatch -p c23g --gres=gpu:1 -c 4 --mem=32G -t "$SHIELD_TIME" \
+    -J pope-random-shield -o 'runs/slurm/%x-%j.log' \
+    --wrap='bash run_pope.sh full random shield'
+```
