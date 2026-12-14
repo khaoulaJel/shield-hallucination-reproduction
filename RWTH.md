@@ -22,8 +22,11 @@ mkdir -p runs/slurm
 Submit setup on a CPU node to keep network and dependency work off the GPU queue. The setup job needs outbound HTTPS for GitHub, the package indexes, Hugging Face and original COCO imagery. Use the login-side staging path with your center's network guidance if the CPU job cannot reach those hosts. The repository's setup command uses Python 3.10 when available and otherwise the Conda executable exposed by the login shell. [Slurm submission parameters](https://help.itc.rwth-aachen.de/service/rhr4fjjutttf/article/3d20a87835db4569ad9094d91874e2b4/)
 
 ```bash
-setup=$(sbatch --parsable -p c23ms -c 4 --mem=20G -t 02:00:00 \
-    -J shield-setup -o 'runs/slurm/%x-%j.log' --wrap='bash prepare_pope.sh')
+conda_path="$(conda info --base)/bin/conda"
+test -x "$conda_path"
+setup=$(sbatch --parsable -p c23ms -c 4 --mem=16G -t 02:00:00 \
+    -J shield-setup -o 'runs/slurm/%x-%j.log' \
+    --wrap="export CONDA_EXE='$conda_path'; bash prepare_pope.sh")
 setup=${setup%%;*}
 sbatch -p c23g --gres=gpu:1 -c 4 --mem=32G -t 00:30:00 \
     --dependency="afterok:$setup" --kill-on-invalid-dep=yes \
