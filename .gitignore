@@ -1,9 +1,10 @@
 /upstream-source.zip
-/upstream/archive/
+/shield-rwth.tar.gz
+/upstream/
 /data/
 /models/
 /runs/
-/evidence/drafts/
+/.deps/
 /.venv/
 __pycache__/
 *.py[cod]

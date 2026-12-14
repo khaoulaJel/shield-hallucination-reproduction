@@ -1,0 +1,11 @@
+# POPE runtime only. Install torch and torchvision from the cu118 index first.
+transformers==4.31.0
+tokenizers==0.13.3
+sentencepiece==0.1.99
+accelerate==0.21.0
+peft==0.4.0
+numpy==1.26.4
+huggingface-hub==0.25.2
+Pillow==10.4.0
+tqdm==4.67.1
+einops==0.6.1

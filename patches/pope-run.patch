@@ -1,0 +1,94 @@
+--- a/experiments/eval/object_hallucination_vqa_llava.py
++++ b/experiments/eval/object_hallucination_vqa_llava.py
+@@ -20,32 +20,39 @@
+ 
+ 
+ def eval_model(args):
++    vanilla = os.environ.get("POPE_VANILLA") == "1"
+     disable_torch_init()
+     model_path = os.path.expanduser(args.model_path)
+     model_name = get_model_name_from_path(model_path)
+     tokenizer, model, image_processor, context_len = load_pretrained_model(model_path, args.model_base, model_name)
+ 
+-    shield.wrap(model, tokenizer,
+-        caption_file=args.caption_file,
+-        cd_alpha=args.cd_alpha,
+-        cd_beta=args.cd_beta,
+-        the=args.the,
+-        gamma_gain=args.gamma_gain,
+-        gamma_reduce=args.gamma_reduce,
+-        gain_per=args.gain_per,
+-        reduce_per=args.reduce_per,
+-        bias_weight=args.bias_weight,
+-        bias_sample_num=args.bias_sample_num,
+-        epsilon=args.cw_epsilon,
+-        num_steps=args.cw_num_steps,
+-        c=args.cw_c,
+-        lr=args.cw_lr,
+-    )
++    if not vanilla:
++        shield.wrap(model, tokenizer,
++            caption_file=args.caption_file,
++            cd_alpha=args.cd_alpha,
++            cd_beta=args.cd_beta,
++            the=args.the,
++            gamma_gain=args.gamma_gain,
++            gamma_reduce=args.gamma_reduce,
++            gain_per=args.gain_per,
++            reduce_per=args.reduce_per,
++            bias_weight=args.bias_weight,
++            bias_sample_num=args.bias_sample_num,
++            epsilon=args.cw_epsilon,
++            num_steps=args.cw_num_steps,
++            c=args.cw_c,
++            lr=args.cw_lr,
++        )
+ 
+     questions = [json.loads(q) for q in open(os.path.expanduser(args.question_file), "r")]
++    if "POPE_LIMIT" in os.environ:
++        limit = int(os.environ["POPE_LIMIT"])
++        if not 0 < limit < len(questions):
++            raise ValueError("POPE_LIMIT must select a nonempty smoke subset")
++        questions = questions[:limit]
+     answers_file = os.path.expanduser(args.answers_file)
+     os.makedirs(os.path.dirname(answers_file), exist_ok=True)
+-    ans_file = open(answers_file, "w")
++    ans_file = open(answers_file, "x")
+     for line in tqdm(questions):
+         idx = line["question_id"]
+         image_file = line["image"]
+@@ -66,7 +73,10 @@
+         image = Image.open(os.path.join(args.image_folder, image_file))
+         image_tensor = image_processor.preprocess(image, return_tensors='pt')['pixel_values'][0]
+ 
+-        shield_kw = model.shield_prepare(image, image_tensor, image_file, use_cd=args.use_cd)
++        if vanilla:
++            shield_kw = {"images": image_tensor.unsqueeze(0).half().cuda()}
++        else:
++            shield_kw = model.shield_prepare(image, image_tensor, image_file, use_cd=args.use_cd)
+ 
+         stop_str = conv.sep if conv.sep_style != SeparatorStyle.TWO else conv.sep2
+         keywords = [stop_str]
+--- a/experiments/scripts/llava1.5_pope_coco.bash
++++ b/experiments/scripts/llava1.5_pope_coco.bash
+@@ -1,5 +1,5 @@
+ #!/bin/bash
+-export CUDA_VISIBLE_DEVICES=0
++export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0}"
+ seed=${1:-42} 
+ # coco aokvqa gqa
+ dataset_name=${2:-"coco"}
+@@ -35,11 +35,11 @@
+ caption_file="./experiments/first_cap/llava15_${dataset_name}_pope_first_caption.jsonl"
+ 
+ python experiments/eval/object_hallucination_vqa_llava.py \
+-      --model-path ${model_path} \
++      --model-path "${model_path}" \
+       --question-file ./experiments/data/POPE/${dataset_name}/${dataset_name}_pope_${type}.json \
+       --image-folder ${image_folder} \
+       --caption-file ${caption_file} \
+-      --answers-file ./output/llava15_${dataset_name}_pope_${type}_answers_bias_weight${bias_weight}_bias_sample_num${bias_sample_num}_alpha${cd_alpha}_beta${cd_beta}_the${the}_gamma${gamma_gain}_per${gain_per}_cw_epsilon${cw_epsilon}_cw_c${cw_c}_cw_lr${cw_lr}_seed${seed}.jsonl \
++      --answers-file "${POPE_OUTPUT_DIR:-./output}/llava15_${dataset_name}_pope_${type}_answers_bias_weight${bias_weight}_bias_sample_num${bias_sample_num}_alpha${cd_alpha}_beta${cd_beta}_the${the}_gamma${gamma_gain}_per${gain_per}_cw_epsilon${cw_epsilon}_cw_c${cw_c}_cw_lr${cw_lr}_seed${seed}.jsonl" \
+       --use_cd \
+       --cd_alpha $cd_alpha \
+       --cd_beta $cd_beta \
