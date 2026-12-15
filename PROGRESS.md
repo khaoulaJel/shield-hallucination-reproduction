@@ -22,3 +22,8 @@
 - The paired analysis confirmed 2,450 questions correct under both methods, 259 corrections, 64 regressions and 227 errors under both. It checked prediction hashes and matched both official confusion matrices. CLAIX created a portable Random evidence archive containing both raw prediction files, metrics, provenance, logs and analyses.
 - Downloaded and verified both Random raw prediction files against their archived SHA-256 hashes. Re-ran the unchanged official evaluator locally and regenerated the comparison and paired analysis. The local outputs matched CLAIX exactly. Shared both prediction files, official metrics, provenance and sanitized inference excerpts under `results/random/`. Reviewed the four correction and regression examples against their COCO images.
 - After the Random comparison passed, Slurm accepted Popular vanilla `6563228`, Popular SHIELD `6563229`, Adversarial vanilla `6563230` and Adversarial SHIELD `6563231`. Each uses the same production revision, one H100, seed 42 and attempt 1. Time limits are 30 minutes for vanilla and 90 minutes for SHIELD, based on measured full Random times and allowance for split variation.
+
+## December 15, 2026
+
+- All four remaining jobs completed with exit code `0:0`. Downloaded the four original prediction files and verified their hashes, configurations and official metrics locally. All six primary runs are complete. Macro-average gains were 5.02 points in accuracy and 6.53 points in F1 over vanilla.
+- Published the consolidated comparison, paired error analysis, release-caption lexical association, 10,000-draw paired image bootstrap, and observed inference overhead. Peak GPU memory remains unavailable.

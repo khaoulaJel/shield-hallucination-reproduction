@@ -6,7 +6,7 @@ Does the released, complete SHIELD method improve positive-class F1 and accuracy
 
 ## Status
 
-December 14, 2026. Both methods completed all 3,000 Random questions on RWTH CLAIX-2023. SHIELD improved accuracy by 6.50 percentage points and positive-class F1 by 7.86 percentage points on this split. The Popular and Adversarial jobs have been submitted. [Reproduced results](results/README.md) · [Progress log](PROGRESS.md)
+December 15, 2026. All six primary runs completed on RWTH CLAIX-2023. SHIELD improved macro-average accuracy by 5.02 percentage points and positive-class F1 by 6.53 points. False positives fell on Random and rose on Popular and Adversarial. [Reproduced results and analysis](results/README.md) · [Progress log](PROGRESS.md)
 
 ## Start here
 

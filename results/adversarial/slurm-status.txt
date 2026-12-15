@@ -1,0 +1,3 @@
+JobID|JobName|State|Elapsed|ExitCode
+6563230|pope-adversarial-vanilla|COMPLETED|00:06:00|0:0
+6563231|pope-adversarial-shield|COMPLETED|00:39:36|0:0
