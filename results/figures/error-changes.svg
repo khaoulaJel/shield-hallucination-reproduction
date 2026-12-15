@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="421" viewBox="0 0 1220 421" role="img">
+<title>SHIELD reduced missed objects across all splits</title>
+<desc>Panel A shows changes in false positives and false negatives. Panel B shows the true positive and true negative contributions to accuracy.</desc>
+<rect x="0" y="0" width="1220" height="421" fill="#ffffff"/>
+<g font-family="Arial, sans-serif" transform="translate(0,-104)">
+<rect x="34" y="122" width="565" height="385" fill="#f4f7fa"/>
+<rect x="621" y="122" width="565" height="385" fill="#f4f7fa"/>
+<text x="52" y="158" font-size="21" fill="#007978" text-anchor="start" font-weight="bold">A</text>
+<text x="640" y="158" font-size="21" fill="#007978" text-anchor="start" font-weight="bold">B</text>
+<rect x="55" y="180" width="12" height="12" fill="#b45324"/>
+<text x="73" y="191" font-size="14" fill="#142538" text-anchor="start" font-weight="normal">False positives</text>
+<rect x="209" y="180" width="12" height="12" fill="#007978"/>
+<text x="227" y="191" font-size="14" fill="#142538" text-anchor="start" font-weight="normal">False negatives</text>
+<rect x="644" y="180" width="12" height="12" fill="#007978"/>
+<text x="662" y="191" font-size="14" fill="#142538" text-anchor="start" font-weight="normal">True positives</text>
+<rect x="777" y="180" width="12" height="12" fill="#b45324"/>
+<text x="795" y="191" font-size="14" fill="#142538" text-anchor="start" font-weight="normal">True negatives</text>
+<circle cx="908" cy="186" r="5" fill="#142538" stroke="#142538" stroke-width="2"/>
+<text x="922" y="191" font-size="14" fill="#142538" text-anchor="start" font-weight="normal">Net gain</text>
+<line x1="183.0" y1="216" x2="183.0" y2="444" stroke="#dce4eb"/>
+<text x="183.0" y="464" font-size="12" fill="#455a6e" text-anchor="middle" font-weight="normal">-200</text>
+<line x1="250.99999999999997" y1="216" x2="250.99999999999997" y2="444" stroke="#dce4eb"/>
+<text x="250.99999999999997" y="464" font-size="12" fill="#455a6e" text-anchor="middle" font-weight="normal">-150</text>
+<line x1="319.0" y1="216" x2="319.0" y2="444" stroke="#dce4eb"/>
+<text x="319.0" y="464" font-size="12" fill="#455a6e" text-anchor="middle" font-weight="normal">-100</text>
+<line x1="387.0" y1="216" x2="387.0" y2="444" stroke="#dce4eb"/>
+<text x="387.0" y="464" font-size="12" fill="#455a6e" text-anchor="middle" font-weight="normal">-50</text>
+<line x1="455.0" y1="216" x2="455.0" y2="444" stroke="#455a6e"/>
+<text x="455.0" y="464" font-size="12" fill="#455a6e" text-anchor="middle" font-weight="normal">0</text>
+<line x1="523.0" y1="216" x2="523.0" y2="444" stroke="#dce4eb"/>
+<text x="523.0" y="464" font-size="12" fill="#455a6e" text-anchor="middle" font-weight="normal">50</text>
+<line x1="742" y1="216" x2="742" y2="444" stroke="#dce4eb"/>
+<text x="742" y="464" font-size="12" fill="#455a6e" text-anchor="middle" font-weight="normal">-2</text>
+<line x1="830" y1="216" x2="830" y2="444" stroke="#455a6e"/>
+<text x="830" y="464" font-size="12" fill="#455a6e" text-anchor="middle" font-weight="normal">0</text>
+<line x1="918" y1="216" x2="918" y2="444" stroke="#dce4eb"/>
+<text x="918" y="464" font-size="12" fill="#455a6e" text-anchor="middle" font-weight="normal">+2</text>
+<line x1="1006" y1="216" x2="1006" y2="444" stroke="#dce4eb"/>
+<text x="1006" y="464" font-size="12" fill="#455a6e" text-anchor="middle" font-weight="normal">+4</text>
+<line x1="1094" y1="216" x2="1094" y2="444" stroke="#dce4eb"/>
+<text x="1094" y="464" font-size="12" fill="#455a6e" text-anchor="middle" font-weight="normal">+6</text>
+<text x="52" y="252" font-size="14" fill="#142538" text-anchor="start" font-weight="bold">Random</text>
+<text x="640" y="252" font-size="14" fill="#142538" text-anchor="start" font-weight="bold">Random</text>
+<rect x="435.96" y="228" width="19.04000000000002" height="16" fill="#b45324"/>
+<text x="429.96" y="240" font-size="12" fill="#b45324" text-anchor="end" font-weight="bold">-14</text>
+<rect x="208.83999999999997" y="249" width="246.16000000000003" height="16" fill="#007978"/>
+<text x="202.83999999999997" y="261" font-size="12" fill="#007978" text-anchor="end" font-weight="bold">-181</text>
+<rect x="830" y="231" width="265.4666666666667" height="11" fill="#007978"/>
+<rect x="830" y="246" width="20.533333333333303" height="11" fill="#b45324"/>
+<circle cx="1116.0" cy="266" r="5" fill="#142538" stroke="#142538" stroke-width="2"/>
+<text x="1126.0" y="271" font-size="12" fill="#142538" text-anchor="start" font-weight="bold">+6.50</text>
+<text x="52" y="321" font-size="14" fill="#142538" text-anchor="start" font-weight="bold">Popular</text>
+<text x="640" y="321" font-size="14" fill="#142538" text-anchor="start" font-weight="bold">Popular</text>
+<rect x="455" y="297" width="40.80000000000001" height="16" fill="#b45324"/>
+<text x="501.8" y="309" font-size="12" fill="#b45324" text-anchor="start" font-weight="bold">+30</text>
+<rect x="208.83999999999997" y="318" width="246.16000000000003" height="16" fill="#007978"/>
+<text x="202.83999999999997" y="330" font-size="12" fill="#007978" text-anchor="end" font-weight="bold">-181</text>
+<rect x="830" y="300" width="265.4666666666667" height="11" fill="#007978"/>
+<rect x="786.0" y="315" width="44.0" height="11" fill="#b45324"/>
+<circle cx="1051.4666666666667" cy="335" r="5" fill="#142538" stroke="#142538" stroke-width="2"/>
+<text x="1061.4666666666667" y="340" font-size="12" fill="#142538" text-anchor="start" font-weight="bold">+5.03</text>
+<text x="52" y="390" font-size="14" fill="#142538" text-anchor="start" font-weight="bold">Adversarial</text>
+<text x="640" y="390" font-size="14" fill="#142538" text-anchor="start" font-weight="bold">Adversarial</text>
+<rect x="455" y="366" width="100.63999999999999" height="16" fill="#b45324"/>
+<text x="561.64" y="378" font-size="12" fill="#b45324" text-anchor="start" font-weight="bold">+74</text>
+<rect x="210.2" y="387" width="244.8" height="16" fill="#007978"/>
+<text x="204.2" y="399" font-size="12" fill="#007978" text-anchor="end" font-weight="bold">-180</text>
+<rect x="830" y="369" width="264.0" height="11" fill="#007978"/>
+<rect x="721.4666666666667" y="384" width="108.5333333333333" height="11" fill="#b45324"/>
+<circle cx="985.4666666666667" cy="404" r="5" fill="#142538" stroke="#142538" stroke-width="2"/>
+<text x="995.4666666666667" y="409" font-size="12" fill="#142538" text-anchor="start" font-weight="bold">+3.53</text>
+<text x="322" y="489" font-size="13" fill="#455a6e" text-anchor="middle" font-weight="normal">Change in questions</text>
+<text x="911" y="489" font-size="13" fill="#455a6e" text-anchor="middle" font-weight="normal">Contribution to accuracy, percentage points</text>
+</g>
+</svg>

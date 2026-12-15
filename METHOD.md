@@ -35,13 +35,13 @@ The official scorer lowercases answers and checks for a substring conditional on
 
 False-positive rate is `FP / (FP + TN)`. False-negative rate is `FN / (FN + TP)`. `paired_errors.py` checks each answer with the same label-conditioned rule and verifies that its totals reproduce both methods' official positive and negative correct counts. It reports preserved correct answers, corrections, regressions and persistent errors overall and by label. For review, it selects the middle question in the original order from each nonempty outcome and ground-truth group. Actual images and raw responses will be inspected before attributing an example to visual grounding or response bias.
 
-Use the [published reference](reference/table3.csv) with the following effect sizes. Differences are in percentage points. The average row uses the authors' printed average.
+The [final report](results/FINAL_REPORT.md) compares these reproduced effects with the [published reference](reference/table3.csv). Differences are in percentage points. The published average uses the authors' printed average.
 
-| Split | Published accuracy gain | Published F1 gain | This study |
-|---|---:|---:|---|
-| Random | +8.1 | +9.8 | Pending model runs |
-| Popular | +5.6 | +7.6 | Pending model runs |
-| Adversarial | +3.6 | +6.1 | Pending model runs |
-| Average | +5.7 | +7.8 | Pending all three pairs |
+| Split | Published accuracy gain | Published F1 gain | Reproduced accuracy gain | Reproduced F1 gain |
+|---|---:|---:|---:|---:|
+| Random | +8.1 | +9.8 | +6.50 | +7.86 |
+| Popular | +5.6 | +7.6 | +5.03 | +6.50 |
+| Adversarial | +3.6 | +6.1 | +3.53 | +5.22 |
+| Average | +5.7 | +7.8 | +5.02 | +6.53 |
 
 For each complete pair, compare each run to its own Table 3 cell, and compare SHIELD minus vanilla to the published gain. Inspect paired errors on the same questions to see whether gains come from fewer false positives, higher recall, or a change in affirmative responses. Report the mean of the three unrounded split scores when all runs exist. For uncertainty, repeated seeds address sampling variation. Any paired bootstrap over this dataset should resample images together with their questions because multiple rows share each image. A gain supports the object-existence claim for the tested setup. The bundled intervention and the benchmark scope leave individual-component causality, caption reliability, other hallucination types and model families unresolved.

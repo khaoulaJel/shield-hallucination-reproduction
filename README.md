@@ -13,6 +13,8 @@ December 15, 2026. All six primary runs completed on RWTH CLAIX-2023. SHIELD imp
 | If you want to | Read |
 |---|---|
 | Understand the claim, baseline and implementation choices | [Method and evaluation](METHOD.md) |
+| Read the authoritative scientific report | [Final reproduction report](results/FINAL_REPORT.md) |
+| Reuse evidence or prepare for individual questions | [Figure and evidence index](results/EVIDENCE.md) and [technical defense guide](TECHNICAL_DEFENSE.md) |
 | See the authors' target numbers | [Published Table 3 values](reference/table3.csv) |
 | Set up or submit jobs on RWTH | [RWTH instructions](RWTH.md) |
 | Check what has been run and validated | [Progress](PROGRESS.md) and [reproduced results](results/README.md) |

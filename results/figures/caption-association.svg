@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="453" viewBox="0 0 1220 453" role="img">
+<title>Corrections and regressions by caption mention</title>
+<desc>Present-object recovery is more frequent for caption mentions. Negative regressions are more frequent for mentions in small groups.</desc>
+<rect x="0" y="0" width="1220" height="453" fill="#ffffff"/>
+<g font-family="Arial, sans-serif" transform="translate(0,-104)">
+<rect x="34" y="122" width="565" height="386" fill="#f4f7fa"/>
+<rect x="621" y="122" width="565" height="386" fill="#f4f7fa"/>
+<text x="52" y="158" font-size="21" fill="#007978" text-anchor="start" font-weight="bold">A</text>
+<text x="296.5" y="488" font-size="13" fill="#455a6e" text-anchor="middle" font-weight="normal">Correction rate among vanilla errors</text>
+<text x="475" y="207" font-size="12" fill="#455a6e" text-anchor="start" font-weight="normal">Rate   n/N</text>
+<line x1="139.0" y1="218" x2="139.0" y2="442" stroke="#dce4eb"/>
+<text x="139.0" y="463" font-size="12" fill="#455a6e" text-anchor="middle" font-weight="normal">0%</text>
+<line x1="217.75" y1="218" x2="217.75" y2="442" stroke="#dce4eb"/>
+<text x="217.75" y="463" font-size="12" fill="#455a6e" text-anchor="middle" font-weight="normal">25%</text>
+<line x1="296.5" y1="218" x2="296.5" y2="442" stroke="#dce4eb"/>
+<text x="296.5" y="463" font-size="12" fill="#455a6e" text-anchor="middle" font-weight="normal">50%</text>
+<line x1="375.25" y1="218" x2="375.25" y2="442" stroke="#dce4eb"/>
+<text x="375.25" y="463" font-size="12" fill="#455a6e" text-anchor="middle" font-weight="normal">75%</text>
+<line x1="454.0" y1="218" x2="454.0" y2="442" stroke="#dce4eb"/>
+<text x="454.0" y="463" font-size="12" fill="#455a6e" text-anchor="middle" font-weight="normal">100%</text>
+<text x="52" y="254" font-size="14" fill="#142538" text-anchor="start" font-weight="bold">Random</text>
+<text x="475" y="239" font-size="12" fill="#007978" text-anchor="start" font-weight="normal">86.0%   49/57</text>
+<text x="475" y="262" font-size="12" fill="#b45324" text-anchor="start" font-weight="normal">46.6%   157/337</text>
+<line x1="409.7894736842105" y1="234" x2="285.7507418397626" y2="257" stroke="#9dabb9"/>
+<circle cx="409.7894736842105" cy="234" r="5.5" fill="#007978" stroke="#007978" stroke-width="2"/>
+<circle cx="285.7507418397626" cy="257" r="5.5" fill="#b45324" stroke="#b45324" stroke-width="2"/>
+<text x="52" y="322" font-size="14" fill="#142538" text-anchor="start" font-weight="bold">Popular</text>
+<text x="475" y="307" font-size="12" fill="#007978" text-anchor="start" font-weight="normal">86.0%   49/57</text>
+<text x="475" y="330" font-size="12" fill="#b45324" text-anchor="start" font-weight="normal">46.6%   157/337</text>
+<line x1="409.7894736842105" y1="302" x2="285.7507418397626" y2="325" stroke="#9dabb9"/>
+<circle cx="409.7894736842105" cy="302" r="5.5" fill="#007978" stroke="#007978" stroke-width="2"/>
+<circle cx="285.7507418397626" cy="325" r="5.5" fill="#b45324" stroke="#b45324" stroke-width="2"/>
+<text x="52" y="390" font-size="14" fill="#142538" text-anchor="start" font-weight="bold">Adversarial</text>
+<text x="475" y="375" font-size="12" fill="#007978" text-anchor="start" font-weight="normal">86.0%   49/57</text>
+<text x="475" y="398" font-size="12" fill="#b45324" text-anchor="start" font-weight="normal">46.7%   157/336</text>
+<line x1="409.7894736842105" y1="370" x2="286.1875" y2="393" stroke="#9dabb9"/>
+<circle cx="409.7894736842105" cy="370" r="5.5" fill="#007978" stroke="#007978" stroke-width="2"/>
+<circle cx="286.1875" cy="393" r="5.5" fill="#b45324" stroke="#b45324" stroke-width="2"/>
+<text x="639" y="158" font-size="21" fill="#007978" text-anchor="start" font-weight="bold">B</text>
+<text x="883.5" y="488" font-size="13" fill="#455a6e" text-anchor="middle" font-weight="normal">Regression rate among vanilla successes</text>
+<text x="1062" y="207" font-size="12" fill="#455a6e" text-anchor="start" font-weight="normal">Rate   n/N</text>
+<line x1="726.0" y1="218" x2="726.0" y2="442" stroke="#dce4eb"/>
+<text x="726.0" y="463" font-size="12" fill="#455a6e" text-anchor="middle" font-weight="normal">0%</text>
+<line x1="804.75" y1="218" x2="804.75" y2="442" stroke="#dce4eb"/>
+<text x="804.75" y="463" font-size="12" fill="#455a6e" text-anchor="middle" font-weight="normal">25%</text>
+<line x1="883.5" y1="218" x2="883.5" y2="442" stroke="#dce4eb"/>
+<text x="883.5" y="463" font-size="12" fill="#455a6e" text-anchor="middle" font-weight="normal">50%</text>
+<line x1="962.25" y1="218" x2="962.25" y2="442" stroke="#dce4eb"/>
+<text x="962.25" y="463" font-size="12" fill="#455a6e" text-anchor="middle" font-weight="normal">75%</text>
+<line x1="1041.0" y1="218" x2="1041.0" y2="442" stroke="#dce4eb"/>
+<text x="1041.0" y="463" font-size="12" fill="#455a6e" text-anchor="middle" font-weight="normal">100%</text>
+<text x="639" y="254" font-size="14" fill="#142538" text-anchor="start" font-weight="bold">Random</text>
+<text x="1062" y="239" font-size="12" fill="#007978" text-anchor="start" font-weight="normal">50.0%   1/2</text>
+<text x="1062" y="262" font-size="12" fill="#b45324" text-anchor="start" font-weight="normal">2.7%   38/1406</text>
+<line x1="883.5" y1="234" x2="734.5135135135135" y2="257" stroke="#9dabb9"/>
+<circle cx="883.5" cy="234" r="5.5" fill="#ffffff" stroke="#007978" stroke-width="2"/>
+<circle cx="734.5135135135135" cy="257" r="5.5" fill="#b45324" stroke="#b45324" stroke-width="2"/>
+<text x="639" y="322" font-size="14" fill="#142538" text-anchor="start" font-weight="bold">Popular</text>
+<text x="1062" y="307" font-size="12" fill="#007978" text-anchor="start" font-weight="normal">47.6%   10/21</text>
+<text x="1062" y="330" font-size="12" fill="#b45324" text-anchor="start" font-weight="normal">5.0%   68/1352</text>
+<line x1="876.0" y1="302" x2="741.8431952662722" y2="325" stroke="#9dabb9"/>
+<circle cx="876.0" cy="302" r="5.5" fill="#ffffff" stroke="#007978" stroke-width="2"/>
+<circle cx="741.8431952662722" cy="325" r="5.5" fill="#b45324" stroke="#b45324" stroke-width="2"/>
+<text x="639" y="390" font-size="14" fill="#142538" text-anchor="start" font-weight="bold">Adversarial</text>
+<text x="1062" y="375" font-size="12" fill="#007978" text-anchor="start" font-weight="normal">45.8%   11/24</text>
+<text x="1062" y="398" font-size="12" fill="#b45324" text-anchor="start" font-weight="normal">10.4%   131/1262</text>
+<line x1="870.375" y1="370" x2="758.6980982567353" y2="393" stroke="#9dabb9"/>
+<circle cx="870.375" cy="370" r="5.5" fill="#ffffff" stroke="#007978" stroke-width="2"/>
+<circle cx="758.6980982567353" cy="393" r="5.5" fill="#b45324" stroke="#b45324" stroke-width="2"/>
+<circle cx="56" cy="536" r="5.5" fill="#007978" stroke="#007978" stroke-width="2"/>
+<text x="69" y="541" font-size="13" fill="#142538" text-anchor="start" font-weight="normal">Mentioned</text>
+<circle cx="179" cy="536" r="5.5" fill="#b45324" stroke="#b45324" stroke-width="2"/>
+<text x="192" y="541" font-size="13" fill="#142538" text-anchor="start" font-weight="normal">Unmentioned</text>
+<circle cx="324" cy="536" r="5.5" fill="#ffffff" stroke="#142538" stroke-width="2"/>
+<text x="337" y="541" font-size="13" fill="#142538" text-anchor="start" font-weight="normal">Fewer than 25 eligible questions</text>
+</g>
+</svg>
