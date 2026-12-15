@@ -84,15 +84,25 @@ The measured question loops include inference work and exclude startup and queue
 
 ## Learning-rate sensitivity
 
-The primary comparison uses the released learning rate 0.14. The Random sensitivity run uses 0.02 with seed 42 and the other SHIELD arguments fixed. The latest verified Slurm state for job `6581533` is pending. This run is separate from the six completed primary runs.
+Slurm job `6581533` generated all 3,000 Random predictions with the paper's stated learning rate of 0.02. The unchanged official evaluator reproduced the archived metrics locally after checking question IDs, order, images and prompts. The launcher trace shows that only `--cw_lr` and the output destination differ from the primary 0.14 SHIELD run. The model revisions, upstream and patched launcher/evaluator file hashes, caption and label hashes, package listing, H100 GPU model, driver and seed 42 match. Both runs reuse the staged COCO images. The primary results retain the released rate of 0.14.
 
 | Random configuration | Accuracy | F1 | Precision | Recall | Yes-rate | FPR | FNR | TP / FN / FP / TN | Question loop |
 |---|---:|---:|---:|---:|---:|---:|---:|---|---:|
 | Vanilla | 83.80% | 81.99% | 92.32% | 73.73% | 39.93% | 6.13% | 26.27% | 1106 / 394 / 92 / 1408 | 4m16s |
 | SHIELD 0.14 | 90.30% | 89.84% | 94.29% | 85.80% | 45.50% | 5.20% | 14.20% | 1287 / 213 / 78 / 1422 | 36m38s |
-| SHIELD 0.02 | Pending | Pending | Pending | Pending | Pending | Pending | Pending | Pending | Pending |
+| SHIELD 0.02 | 88.90% | 88.12% | 94.78% | 82.33% | 43.43% | 4.53% | 17.67% | 1235 / 265 / 68 / 1432 | 33m40s |
 
-The submitted job calls the same released launcher with `0.02` as its eighteenth positional argument. The intended comparison uses identical upstream files, checkpoints, captions, split, question order, seed and decoding settings. It compares the two SHIELD prediction files question by question after alignment and official evaluation. A smaller distance to Table 3 would indicate numerical proximity under this controlled run. It would not establish the authors' setting or isolate the cause of the publication gap.
+The following paired counts compare the same questions from 0.14 to 0.02 using the official evaluator's correctness rule. The counts reconcile to both confusion matrices.
+
+| Ground truth | Both correct | Corrected at 0.02 | Regressed at 0.02 | Both incorrect |
+|---|---:|---:|---:|---:|
+| Present | 1,233 | 2 | 54 | 211 |
+| Absent | 1,419 | 13 | 3 | 65 |
+| All | 2,652 | 15 | 57 | 276 |
+
+At 0.02, SHIELD produced 10 fewer false positives and 52 more false negatives. Relative to 0.14, accuracy fell 1.40 pp and F1 fell 1.72 pp. Relative to vanilla, 0.02 still improved accuracy by 5.10 pp and F1 by 6.13 pp. Absolute gaps from the printed Random SHIELD scores (91.3% accuracy and 91.1% F1) widened from 1.00 to 2.40 pp in accuracy and from 1.26 to 2.98 pp in F1. This establishes sensitivity in the seed-42 reproduction and leaves the authors' actual Table 3 rate and the full explanation for the publication gap unresolved.
+
+The 0.02 question loop averaged 0.673 s per question and the launcher took 35m44.977s. These timings exclude queue and caption generation. Peak GPU memory was unavailable. [0.02 predictions, exact metrics, evaluator output and provenance](sensitivity/random-lr-0.02/) · [Primary Random evidence](random/)
 
 ## Reproducibility discrepancies and limits
 

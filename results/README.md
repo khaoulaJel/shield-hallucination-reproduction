@@ -41,4 +41,4 @@ These times are the logged question loops on an H100 per job. They exclude queue
 
 ## Learning-rate sensitivity
 
-The optional SHIELD Random run at learning rate 0.02 was submitted after the primary comparison finished. It keeps seed 42, the original split and every other launcher argument fixed and writes to a separate run directory. It will be compared with the existing 0.14 SHIELD predictions. The comparison is pending.
+The completed Random sensitivity run at learning rate 0.02 achieved 88.90% accuracy and 88.12% F1 on 3,000 questions, compared with 90.30% and 89.84% at the released rate of 0.14. The original evaluator reproduced the archived metrics locally. The seed, split, model revisions and remaining inference arguments match. [Full comparison](FINAL_REPORT.md#learning-rate-sensitivity) · [0.02 run evidence](sensitivity/random-lr-0.02/)
