@@ -36,3 +36,7 @@ The paired image bootstrap gives a 95% percentile interval of **[+3.94, +6.11] p
 | Adversarial | 4m 20s | 37m 29s | 8.65× |
 
 These times are the logged question loops on an H100 per job. They exclude queue time and model initialization. Peak GPU memory was unavailable. The archived GPU records capture only pre-inference snapshots. Each split directory contains the raw answers, official metrics, provenance, package versions, and sanitized runtime excerpts. The full original logs are preserved in the run archives. [Random evidence](random/) · [Popular evidence](popular/) · [Adversarial evidence](adversarial/)
+
+## Learning-rate sensitivity
+
+The optional SHIELD Random run at learning rate 0.02 was submitted after the primary comparison finished. It keeps seed 42, the original split and every other launcher argument fixed and writes to a separate run directory. It will be compared with the existing 0.14 SHIELD predictions. The comparison is pending.

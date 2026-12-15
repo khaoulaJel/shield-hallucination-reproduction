@@ -27,3 +27,4 @@
 
 - All four remaining jobs completed with exit code `0:0`. Downloaded the four original prediction files and verified their hashes, configurations and official metrics locally. All six primary runs are complete. Macro-average gains were 5.02 points in accuracy and 6.53 points in F1 over vanilla.
 - Published the consolidated comparison, paired error analysis, release-caption lexical association, 10,000-draw paired image bootstrap, and observed inference overhead. Peak GPU memory remains unavailable.
+- Submitted optional Random SHIELD sensitivity job `6581533` after the primary results were verified. It requests one H100 for up to 90 minutes and passes `0.02` to the released launcher's eighteenth argument. The other arguments, seed, model revisions, dataset, and evaluator match the original Random SHIELD run. It uses a separate output directory. The 0.14 SHIELD and vanilla evidence are reused. No sensitivity result yet.
