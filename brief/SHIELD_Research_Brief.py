@@ -24,8 +24,7 @@ from reportlab.pdfgen.canvas import Canvas
 from reportlab.platypus import Paragraph
 
 
-# Add the confirmed group identification here before submission, if applicable.
-GROUP = ""
+GROUP = "Khaoula Jellal · Ikram Benfellah"
 FONT_DIR = Path(os.environ.get("BRIEF_FONT_DIR", "C:/Windows/Fonts"))
 for name, filename in {
     "Sans": "segoeui.ttf",
@@ -101,13 +100,12 @@ def source_link(url, caption):
 
 def opening(canvas):
     rule(canvas, LEFT, RIGHT, 34, TEAL, 2.1)
-    label(canvas, "ADVANCED AI / RESEARCH BRIEF", LEFT, 52)
-    text(canvas, GROUP or "December 2026", RIGHT, 52, 8.8, color=SECONDARY, align="right")
+    text(canvas, GROUP, LEFT, 53, 13.5, "SansBold", SECONDARY)
     text(canvas, "When vision misleads", LEFT - 2, 91, 38, "Serif", INK)
     text(canvas, "Testing SHIELD on object hallucination in vision-language models", LEFT, 111,
          13.4, "SansBold", TEAL)
     return paragraph(canvas,
-        "A vision-language model can assert that an object is present even when it is absent. Biased visual representations and language priors can both contribute to such errors. "
+        "Vision-language models can assert absent objects, driven by biased visual representations and language priors. "
         "<b>How can these unsupported claims be detected and mitigated?</b> [1]",
         LEFT, 120, SPAN, 10.8, 14)
 
@@ -157,8 +155,8 @@ def method(canvas, top):
     text(canvas, "SHIELD inference-time procedure", LEFT, top + 19, 17, "Serif")
     text(canvas, "Conceptual schematic · Huang et al. [2, §3]", RIGHT, top + 18,
          8.8, color=SECONDARY, align="right")
-    paragraph(canvas, "SHIELD links two overlapping approaches. It targets visual encoder features [1, §6.2.1] and changes "
-              "decoding at inference. The model weights stay frozen while the input perturbation is optimized.",
+    paragraph(canvas, "<b>Why this work:</b> it targets encoder bias, which the review calls an underappreciated root cause [1, §6.2.1], "
+              "and corrects it at inference without training, linking the architecture and inference branches above.",
               LEFT, top + 25, SPAN, 9.8, 12.2)
     y = top + 56
     rect(canvas, LEFT, y, SPAN, 101, PALE)
@@ -214,8 +212,7 @@ def method(canvas, top):
     white = HexColor("#ffffff")
     for offset, line in [(34, "Contrastive"), (46, "decoding"), (60, "↓"), (74, "Next token")]:
         text(canvas, line, 506, y + offset, 9.5, "SansBold", white, "center")
-    return paragraph(canvas, "Dominant tokens, object claims on noise and falling F1 under perturbation motivated the design [2, Fig. 2]. "
-                     "For the same question, decoding amplifies the corrected branch’s score advantage over the perturbed branch.",
+    return paragraph(canvas, "Motivation: dominant tokens, object claims on noise and F1 loss under perturbation [2, Fig. 2].",
                      LEFT, y + 105, SPAN, 9.3, 11.6, SECONDARY)
 
 
@@ -245,6 +242,10 @@ def random_comparison(canvas, x, top, width):
 def replication(canvas, top):
     rule(canvas, LEFT, RIGHT, top, TEAL, 1.2)
     label(canvas, "PRESELECTED REPLICATION TARGET", LEFT, top + 15)
+    top = paragraph(canvas,
+        "<b>Claim under test:</b> on POPE COCO Random, SHIELD raises LLaVA-1.5 7B positive-class F1 from 81.3% to "
+        "91.1% (+9.8 pp) over vanilla sampling, without training [2, Table 3].",
+        LEFT, top + 21, SPAN, 10, 12.4) - 14
     end = random_comparison(canvas, LEFT, top, 273)
     x = LEFT + 295
     label(canvas, "REPRODUCTION PROTOCOL [3]", x, top + 15)
@@ -276,11 +277,11 @@ def replication(canvas, top):
             rect(canvas, min(origin, origin + length), row - 7, abs(length), 6, color)
             text(canvas, f"{value:+d}".replace("-", "−"), origin + max(length, 0) + 5,
                  row, 9.7, "SansBold", color)
-    rect(canvas, LEFT, base + 92, SPAN, 48, PALE)
+    rect(canvas, LEFT, base + 92, SPAN, 24, PALE)
     paragraph(canvas,
-        "<b>Higher F1 need not mean fewer false object assertions.</b> Recognition gains outweighed additional false positives on Popular and Adversarial. Across the three splits, macro-average F1 and accuracy gains were +6.53 and +5.02 percentage points, respectively.",
-        LEFT + 9, base + 96, SPAN - 18, 10, 12.8)
-    return base + 140
+        "<b>Higher F1 need not mean fewer false object assertions.</b> Macro gains: F1 +6.53 pp, accuracy +5.02 pp.",
+        LEFT + 9, base + 97, SPAN - 18, 10, 12.8)
+    return base + 116
 
 
 def references(canvas, top):
@@ -292,7 +293,7 @@ def references(canvas, top):
         "Huang, Y., Shi, L., Zhang, Y., Xu, Y., &amp; Fu, Y. (2026). SHIELD: Suppressing Hallucinations in LVLM Encoders "
         f"via Bias and Vulnerability Defense. <i>International Conference on Learning Representations (ICLR)</i>. "
         f"{source_link(ARXIV, 'arXiv:2510.16596v2')}.",
-        f"Advanced AI group (2026). {source_link(REPORT, 'SHIELD reproduction on POPE COCO')}. Project report, commit 5eec95d.",
+        f"Jellal, K., &amp; Benfellah, I. (2026). {source_link(REPORT, 'SHIELD reproduction on POPE COCO')}. Project report, commit 5eec95d.",
     ]
     y = top + 6
     for number, entry in enumerate(entries, start=1):
@@ -305,7 +306,7 @@ def main():
     out = Path(__file__).with_suffix(".pdf")
     canvas = Canvas(str(out), pagesize=A4, pageCompression=True)
     canvas.setTitle("When vision misleads | Testing SHIELD on object hallucination")
-    canvas.setAuthor(GROUP or "Advanced AI group")
+    canvas.setAuthor(GROUP)
     canvas.setSubject("Review map, selected method and one preselected POPE replication target")
     canvas.setCreator("ReportLab")
     opening_end = opening(canvas)
