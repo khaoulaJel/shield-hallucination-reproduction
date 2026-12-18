@@ -281,7 +281,7 @@ def replication(canvas, top):
     paragraph(canvas,
         "<b>Higher F1 need not mean fewer false object assertions.</b> Macro gains: F1 +6.53 pp, accuracy +5.02 pp.",
         LEFT + 9, base + 97, SPAN - 18, 10, 12.8)
-    return base + 116
+    return base + 113
 
 
 def references(canvas, top):
@@ -298,7 +298,7 @@ def references(canvas, top):
     y = top + 6
     for number, entry in enumerate(entries, start=1):
         text(canvas, f"[{number}]", LEFT, y + 9, 8.7, "SansBold", TEAL)
-        y = paragraph(canvas, entry, LEFT + 17, y, SPAN - 17, 8, 9.6, SECONDARY) + 1.5
+        y = paragraph(canvas, entry, LEFT + 17, y, SPAN - 17, 7.8, 9.1, SECONDARY) + 1
     return y
 
 
@@ -310,12 +310,18 @@ def main():
     canvas.setSubject("Review map, selected method and one preselected POPE replication target")
     canvas.setCreator("ReportLab")
     opening_end = opening(canvas)
-    mid_top = opening_end + 17
-    rule(canvas, LEFT, RIGHT, mid_top - 13)
+    mid_top = opening_end + 14
+    rule(canvas, LEFT, RIGHT, mid_top - 11)
     field_map(canvas, mid_top)
     diagram_end = method(canvas, mid_top + 72)
-    results_end = replication(canvas, diagram_end + 8)
-    end = references(canvas, results_end + 8)
+    results_end = replication(canvas, diagram_end + 4)
+    glossary_end = paragraph(canvas,
+        "<b>POPE</b>: Polling-based Object Probing Evaluation (yes/no: is this object present?) · "
+        "<b>CHAIR</b>: Caption Hallucination Assessment with Image Relevance · <b>COCO</b>: Common Objects in Context images · "
+        "<b>LVLM</b>: large vision-language model · <b>LLaVA</b>: Large Language and Vision Assistant · "
+        "<b>F1</b>: balance of precision and recall · <b>LR</b>: learning rate · <b>pp</b>: percentage points.",
+        LEFT, results_end + 4, SPAN, 7.9, 9.4, SECONDARY)
+    end = references(canvas, glossary_end + 6)
     if end > HEIGHT - 28:
         raise ValueError(f"Content exceeds bottom margin: {end:.1f} pt on {HEIGHT:.1f} pt page")
     canvas.showPage()
