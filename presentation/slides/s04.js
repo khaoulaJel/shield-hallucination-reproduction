@@ -126,7 +126,7 @@
     scene(ig, 8, 292, 96);
     T(ig, 6, 412, "image v", 18, C.muted);
     S.node.img = ig;
-    box("cap", C.cap, "caption c", "precomputed");
+    box("cap", C.cap, "caption c", "from image only");
     box("Ec", C.line, "ViT encoder E", "F : 576×1024", 20);
     box("q1", C.clean, "Q1 re-weight", "over-emphasis?");
     box("q2", C.noise, "Q2 subtract", "sees nothing?");
@@ -143,6 +143,8 @@
     T(lab, 182, 640, "PERTURBED branch", 18, C.pert, { w: 600 });
     T(lab, 1266, 205, "z_{clean}", 26, C.clean, { f: "serif" });
     T(lab, 1266, 485, "z_{pert}", 26, C.pert, { f: "serif" });
+    T(lab, 1064, 42, "same question + history", 18, C.muted, { a: "middle" });
+    T(lab, 1064, 636, "same question + history", 18, C.muted, { a: "middle" });
     S.labels = lab;
     S.vanLabel = G(base);
     T(S.vanLabel, 640, 215, "Vanilla: one pass, then sample", 34, C.van, { a: "middle", f: "serif" });
@@ -585,7 +587,7 @@
     html: "<style>#s4 .body svg{display:block;width:100%;height:100%;overflow:visible}</style>" +
       "<div class='body'><svg viewBox='0 0 1440 650' id='s4-svg'></svg></div>",
     notes: [
-      "SHIELD changes no weights. One image, one precomputed caption, two forward branches: a corrected one and a deliberately disturbed one, contrasted at the output.",
+      "SHIELD changes no weights. One caption, made from the image alone; we reused the authors' file. Two branches get the same question, one corrected, one disturbed, and are contrasted.",
       "Vanilla LLaVA is only this grey line: CLIP vision features, a projector, the language model, then sampling.",
       "Question one: what do you over-emphasise? Each patch is compared with caption tokens. Tokens below a small threshold are dropped. Each patch takes its best match, normalised, cubed, and zeroed below one half. So only patches above point seven nine are boosted, by up to a factor of two.",
       "Question two: what do you report when there is nothing to see? Thirty-two uniform noise images go through the encoder. Their mean is the encoder's default testimony. We subtract it, but only one tenth of it; the paper's equation subtracts all of it.",
@@ -598,6 +600,7 @@
       const svg = el.querySelector("#s4-svg");
       const S = el._s4 = { lens: {} };
       buildDiagram(svg, S);
+      T(svg, 640, 640, "drawings and toy values are illustrative, not measured", 18, C.muted, { a: "middle" });
       S.eq = finalEq(svg);
       S.lens.q1 = lensQ1(svg);
       S.lens.q2 = lensQ2(svg);
