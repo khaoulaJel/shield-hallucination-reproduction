@@ -32,9 +32,9 @@
       "#s8 .run{border:2px solid var(--line);border-radius:10px;padding:8px 12px;height:66px;font-size:18px;animation:s8-run 6s infinite}" +
       "#s8 .run b{font:700 22px var(--mono);margin-right:8px}" +
       "@keyframes s8-run{0%,22%{border-color:var(--clean);background:#e2efe8}27%,100%{border-color:var(--line);background:transparent}}" +
-      "#s8 .imp{position:absolute;left:760px;top:410px;width:680px;font-size:19px;line-height:32px}" +
+      "#s8 .imp{position:absolute;left:760px;top:404px;width:680px;font-size:19px;line-height:29px}" +
       "#s8 .imp b{display:inline-block;width:270px;font-weight:600}" +
-      "#s8 .final{position:absolute;left:0;right:0;top:582px;text-align:center;font:400 34px var(--serif);border-top:1px solid var(--line);padding-top:14px}" +
+      "#s8 .final{position:absolute;left:0;right:0;top:582px;text-align:center;font:400 27px var(--serif);border-top:1px solid var(--line);padding-top:14px}" +
       "</style>" +
       "<div class='body'>" +
       // the two decoding branches
@@ -62,23 +62,25 @@
       // ablation
       "<div class='grid' data-step='2'>" +
       "<div class='h'>Proposed test<br>(not run)</div><div class='h'>re-weighting <b>&nbsp;on</b></div><div class='h'>re-weighting <b>&nbsp;off</b></div>" +
-      "<div class='h cap'>caption tokens on</div>" +
-      "<div class='run'><b>A</b>released SHIELD</div><div class='run' style='animation-delay:1.5s'><b>B</b>text path only</div>" +
-      "<div class='h cap'>caption tokens off</div>" +
-      "<div class='run' style='animation-delay:3s'><b>C</b>eye only</div><div class='run' style='animation-delay:4.5s'><b>D</b>neither*</div>" +
+      "<div class='h cap'>caption text<br>inserted</div>" +
+      "<div class='run'><b>A</b>released SHIELD</div><div class='run' style='animation-delay:1.5s'><b>B</b>without re-weighting</div>" +
+      "<div class='h cap'>caption text<br>not inserted</div>" +
+      "<div class='run' style='animation-delay:3s'><b>C</b>without text insertion</div><div class='run' style='animation-delay:4.5s'><b>D</b>without either</div>" +
       "</div>" +
       "<div class='imp' data-step='3'>" +
-      "<div><b>Gain lost in C, kept in B</b>→ <span class='cap'>the caption text path carries it</span></div>" +
-      "<div><b>Gain lost in B, kept in C</b>→ <span class='clean'>the eye is corrected</span></div>" +
-      "<div><b>Lost in both B and C</b>→ the two paths need each other</div>" +
-      "<div><b>Gain survives in D</b>→ debiasing or caption-guided contrast</div><div class='muted'>* the caption still guides the attack</div></div>" +
-      "<div class='final' data-step='3'>Is SHIELD correcting the eye, or is the <span class='pop'>caption whispering the answer</span>?</div>" +
+      "<div class='muted'>Fixed in A–D: noise subtraction, caption-guided perturbation</div>" +
+      "<div><b>Gain drops in C, not in B</b>→ <span class='cap'>text insertion contributes</span></div>" +
+      "<div><b>Gain drops in B, not in C</b>→ <span class='clean'>re-weighting contributes</span></div>" +
+      "<div><b>Drops differ when combined</b>→ the two interact</div>" +
+      "<div><b>Gain survives in D</b>→ subtraction or contrast contributes</div>" +
+      "<div class='muted'>Evidence on contributions, not proof of mechanism</div></div>" +
+      "<div class='final' data-step='3'>How much of the gain comes from correcting what the model sees, and how much from <span class='pop'>inserting caption text</span>?</div>" +
       "</div>",
     notes: [
       "One detail from the released code, absent from the paper's equations: selected pieces of the caption are fed to the language model, in the clean branch only. The contrast can therefore amplify them.",
       "In our data, when the caption names the object, recovery is 86 percent against 47. And on absent objects, breakage is far higher. This is association, not causation.",
-      "The decisive test is a two by two: caption tokens on or off, visual re-weighting on or off.",
-      "Each outcome tells a different story. So: is SHIELD correcting the eye, or is the caption whispering the answer? [If asked about Appendix D.2: swapping in hallucinated captions moved Adversarial F1 only from 79.14 to 78.81. That shows tolerance to that caption noise, but never removes the tokens, so it does not isolate this path. Its baseline SHIELD score also differs from Table 3.]"
+      "The test we propose is two by two: caption text inserted or not, re-weighting on or off, everything else fixed.",
+      "It would show what each part contributes. So: how much comes from correcting what the model sees, and how much from inserting caption text? [If asked about Appendix D.2: swapping in hallucinated captions moved Adversarial F1 only from 79.14 to 78.81. That shows tolerance to that caption noise, but never removes the tokens, so it does not isolate this path. Its baseline SHIELD score also differs from Table 3.]"
     ],
     onStep(el, step) {
       el.querySelectorAll(".fill").forEach(f => { f.style.width = step >= 1 ? f.dataset.w + "%" : "0"; });

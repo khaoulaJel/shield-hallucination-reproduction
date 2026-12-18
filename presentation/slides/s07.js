@@ -116,7 +116,7 @@
       "Now switch on SHIELD. Teal dots are corrections, red dots are regressions. A net 181 missed objects are recovered, and false assertions drop by 14. So far, a clean win.",
       "Popular negatives. The recovery is identical, plus 181. But false yeses now go up, by 30.",
       "Adversarial: plus 180 recovered, and 74 more hallucinated objects. F1 still rises, because the gain in present objects outweighs the new false positives.",
-      "And SHIELD says yes more often on every split. Our data raises a question: is part of the gain simply a lower bar for yes? Not all of it, since Random improves on both sides. But we cannot separate seeing better from agreeing more without further tests."
+      "And SHIELD says yes more often on every split. Our data raises a question: is part of the gain simply a lower bar for yes? Not all of it, since Random improves on both sides. We cannot yet separate seeing from agreeing. And training-free is not free: about nine times vanilla's inference time, captions excluded."
     ],
     init(el) {
       ctx = el.querySelector("canvas").getContext("2d");
