@@ -316,10 +316,10 @@ def main():
     diagram_end = method(canvas, mid_top + 72)
     results_end = replication(canvas, diagram_end + 4)
     glossary_end = paragraph(canvas,
-        "<b>POPE</b>: Polling-based Object Probing Evaluation (yes/no: is this object present?) · "
-        "<b>CHAIR</b>: Caption Hallucination Assessment with Image Relevance · <b>COCO</b>: Common Objects in Context images · "
-        "<b>LVLM</b>: large vision-language model · <b>LLaVA</b>: Large Language and Vision Assistant · "
-        "<b>pp</b>: percentage points.",
+        "<font color='#8b3b2a'><b>POPE</b></font>: Polling-based Object Probing Evaluation (yes/no: is this object present?) · "
+        "<font color='#8b3b2a'><b>CHAIR</b></font>: Caption Hallucination Assessment with Image Relevance · <font color='#8b3b2a'><b>COCO</b></font>: Common Objects in Context images · "
+        "<font color='#8b3b2a'><b>LVLM</b></font>: large vision-language model · <font color='#8b3b2a'><b>LLaVA</b></font>: Large Language and Vision Assistant · "
+        "<font color='#8b3b2a'><b>pp</b></font>: percentage points.",
         LEFT, results_end + 4, SPAN, 7.9, 9.4, SECONDARY)
     end = references(canvas, glossary_end + 6)
     if end > HEIGHT - 28:
