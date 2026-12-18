@@ -319,7 +319,7 @@ def main():
         "<b>POPE</b>: Polling-based Object Probing Evaluation (yes/no: is this object present?) · "
         "<b>CHAIR</b>: Caption Hallucination Assessment with Image Relevance · <b>COCO</b>: Common Objects in Context images · "
         "<b>LVLM</b>: large vision-language model · <b>LLaVA</b>: Large Language and Vision Assistant · "
-        "<b>F1</b>: balance of precision and recall · <b>LR</b>: learning rate · <b>pp</b>: percentage points.",
+        "<b>pp</b>: percentage points.",
         LEFT, results_end + 4, SPAN, 7.9, 9.4, SECONDARY)
     end = references(canvas, glossary_end + 6)
     if end > HEIGHT - 28:
