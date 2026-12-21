@@ -8,6 +8,13 @@ Does the released, complete SHIELD method improve positive-class F1 and accuracy
 
 December 15, 2026. All six primary runs completed on RWTH CLAIX-2023. SHIELD improved macro-average accuracy by 5.02 percentage points and positive-class F1 by 6.53 points. False positives fell on Random and rose on Popular and Adversarial. [Reproduced results and analysis](results/README.md) · [Progress log](PROGRESS.md)
 
+## Final presentation
+
+- [Reviewed submission PDF (18 slides)](presentation/slides.pdf)
+- [Offline HTML presenter deck and instructions](presentation/README.md)
+
+The timed talk has eight main slides, followed by a thank-you slide and nine optional visual backup slides for questions. The reproduction scripts and results are unchanged.
+
 ## Start here
 
 | If you want to | Read |
@@ -75,3 +82,4 @@ Use `paired_errors.py` with the same two raw predictions files and their officia
 - `results/` is reserved for verified full-run metrics and comparisons.
 - `METHOD.md` and `PROGRESS.md` document the method, discrepancies, study status and remaining work.
 - Local checkout, weights, images and run outputs are Git-ignored. Preserve raw predictions and logs with the run on persistent storage.
+
