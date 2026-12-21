@@ -33,7 +33,7 @@
   const q = new URLSearchParams(location.search);
   const print = q.has("print");
   const source = q.has("source");
-  const MAIN = 8; // eight talk slides, then the closing slide
+  const MAIN = 8; // eight talk slides, then the closing slide and backup pages
 
   function apply(i, s, instant) {
     const d = slides[i], el = d.el;
