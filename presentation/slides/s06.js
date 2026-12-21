@@ -126,14 +126,6 @@
     steps: 5,
     html: "<style>#s6 svg text{font-family:var(--sans);font-variant-numeric:tabular-nums}" +
       "#s6 .slide-dot{transition:transform 1.1s ease} #s6 .grow{width:0;transition:width 1.1s ease}</style><div class='body'>" + svg + "</div>",
-    notes: [
-      "Here is what the paper prints: F1 for vanilla, then SHIELD, on each split. Note the axis starts at seventy-six, not zero.",
-      "Now our runs, solid. On all three splits SHIELD moves right: Random goes from about 82 to about 90. So the effect is real in our setup.",
-      "But how large? On the right, our gains with 95 percent intervals from resampling the 500 images, pairs kept together. On Random, the preselected claim, the published 9.8 lies outside our interval. On Popular and Adversarial it falls inside. The intervals cover image variation for our seed-42 runs only, so this is not a formal rejection of their number.",
-      "Where do the 1.9 missing points come from? Plain arithmetic. Our vanilla baseline is 0.7 higher than printed, and our SHIELD is 1.3 lower. Both shrink the gain. On the other splits, the stronger baseline is most of it.",
-      "The obvious suspect is the learning rate: the paper says 0.02, the launcher uses 0.14. We reran Random at 0.02. F1 dropped to 88.1, so the gap got bigger. The stated rate does not explain it.",
-      "Accuracy tells the same story. Verdict: direction replicated three out of three, smaller estimates on all three, clearly smaller only on Random, cause unresolved."
-    ],
     onStep(el, step, instant) {
       const on = step >= 1;
       el.querySelectorAll(".slide-dot").forEach(g => {

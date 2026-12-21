@@ -39,11 +39,6 @@ svg [data-step] { transform: none; }
 .flow { stroke-dasharray: 10 10; animation: flow 1s linear infinite; }
 @keyframes flow { to { stroke-dashoffset: -20; } }
 
-/* Presenter HUD */
-#hud { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(255,253,248,.96); border-top: 1px solid var(--line); padding: 10px 18px; font-size: 15px; line-height: 1.45; display: none; z-index: 10; }
-#hud.on { display: block; }
-#hud b { font-family: var(--mono); color: var(--clean); }
-#hud b.late { color: var(--pert); }
 #progress { position: fixed; left: 0; top: 0; height: 3px; background: var(--clean); width: 0; z-index: 9; }
 
 /* Print / PDF export: ?print in the URL. One slide per page, final state, no motion. */

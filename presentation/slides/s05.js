@@ -89,11 +89,5 @@
     cite: "Huang et al., ICLR 2026, Table 3 · code @0a60786 · our METHOD.md, pope-run.patch · example: image 000000429109",
     steps: 3,
     html: "<style>#s5 svg text{font-family:var(--sans)} #s5 svg .mono{font-family:var(--mono)}</style><div class='body'>" + svg + "</div>",
-    notes: [
-      "We picked one claim before running anything: on POPE Random, SHIELD lifts LLaVA's F1 by 9.8 points.",
-      "Five hundred images, three yes-no splits. The present objects are identical; only how the absent ones are chosen differs.",
-      "Two paired arms, same scorer. A trap: dropping the contrastive flag is not vanilla, so our patch bypasses the whole wrapper.",
-      "Code and seed are frozen. The attack learning rate, the GPU and the seed list are where our setup differs from the paper, or the paper does not say."
-    ]
   });
 })();

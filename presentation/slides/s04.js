@@ -586,16 +586,6 @@
     steps: 7,
     html: "<style>#s4 .body svg{display:block;width:100%;height:100%;overflow:visible}</style>" +
       "<div class='body'><svg viewBox='0 0 1440 650' id='s4-svg'></svg></div>",
-    notes: [
-      "SHIELD changes no weights. One caption, made from the image alone; we reused the authors' file. Two branches get the same question, one corrected, one disturbed, and are contrasted.",
-      "Vanilla LLaVA is only this grey line: CLIP vision features, a projector, the language model, then sampling.",
-      "Question one: what do you over-emphasise? Each patch is compared with caption tokens. Tokens below a small threshold are dropped. Each patch takes its best match, normalised, cubed, and zeroed below one half. So only patches above point seven nine are boosted, by up to a factor of two.",
-      "Question two: what do you report when there is nothing to see? Thirty-two uniform noise images go through the encoder. Their mean is the encoder's default testimony. We subtract it, but only one tenth of it; the paper's equation subtracts all of it.",
-      "Something the equations do not show. The released code also inserts caption text into the language model's prompt, on the clean branch only. Remember this amber token.",
-      "Question three: what changes when I disturb you? A perturbation is optimised with Adam to push the image away from its own caption. Reading the code, it is not small: the bound allows almost half the pixel range, and the first step can already reach it. We have not measured it.",
-      "Decoding: three times the clean logits minus twice the perturbed ones. In this toy, clean alone leans yes, but yes rises even more under attack, so no wins. The mask matters: an implausible token would otherwise score highest.",
-      "All together: re-weight and subtract on the clean branch, attack on the other, contrast at the end. For a one-word answer, the first generated token essentially decides."
-    ],
     init(el) {
       const svg = el.querySelector("#s4-svg");
       const S = el._s4 = { lens: {} };

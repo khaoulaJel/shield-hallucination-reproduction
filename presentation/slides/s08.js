@@ -76,12 +76,6 @@
       "<div class='muted'>Evidence on contributions, not proof of mechanism</div></div>" +
       "<div class='final' data-step='3'>How much of the gain comes from correcting what the model sees, and how much from <span class='pop'>inserting caption text</span>?</div>" +
       "</div>",
-    notes: [
-      "One detail from the released code, absent from the paper's equations: selected pieces of the caption are fed to the language model, in the clean branch only. The contrast can therefore amplify them.",
-      "In our data, when the caption names the object, recovery is 86 percent against 47. And on absent objects, breakage is far higher. This is association, not causation.",
-      "The test we propose is two by two: caption text inserted or not, re-weighting on or off, everything else fixed.",
-      "It would show what each part contributes. So: how much comes from correcting what the model sees, and how much from inserting caption text? [If asked about Appendix D.2: swapping in hallucinated captions moved Adversarial F1 only from 79.14 to 78.81. That shows tolerance to that caption noise, but never removes the tokens, so it does not isolate this path. Its baseline SHIELD score also differs from Table 3.]"
-    ],
     onStep(el, step) {
       el.querySelectorAll(".fill").forEach(f => { f.style.width = step >= 1 ? f.dataset.w + "%" : "0"; });
     }

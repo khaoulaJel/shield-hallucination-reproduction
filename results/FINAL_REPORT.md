@@ -120,4 +120,4 @@ Verified differences describe the protocol, and their effect on the paper gap ge
 
 The six verified runs reproduce the direction of the published gains in accuracy and F1 on all three POPE COCO splits under the released configuration. The behavioral evidence qualifies the interpretation. Better recognition of present objects was consistent, while fewer false assertions were observed on Random. Popular and Adversarial show that aggregate improvement can coexist with more false assertions about absent objects.
 
-[Presentation evidence index](EVIDENCE.md) · [Individual technical defense guide](../TECHNICAL_DEFENSE.md)
+[Figures](figures/README.md)

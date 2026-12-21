@@ -49,12 +49,6 @@
       ${panel(3, "c", "(c) Vulnerability", "What changes when I disturb you?", "contrastive decoding")}
       <div class="caveat" data-step="3">Correlations and diagnostics, <b>not</b> a causal proof.</div>
     </div>`,
-    notes: [
-      "Why suspect the visual encoder? Three diagnostics published by the authors on LLaVA-1.5; we did not replicate them.",
-      "Statistical bias: when one visual token's norm towers over the average, hallucinations become more frequent. So: what do you over-emphasise?",
-      "Inherent bias: shown pure noise, the model still says yes. For person, 100% yes on a noise image, 0% with random tokens, ten questions. What do you see when there is nothing?",
-      "Vulnerability: under an attack, F1 falls from 78.5 to 61.6. What changes when I disturb you? These are clues, not causal proof. Each has its fix."
-    ],
     init(el) {
       const S = Deck.svg;
       const text = (svg, x, y, str, cls, anchor) => {

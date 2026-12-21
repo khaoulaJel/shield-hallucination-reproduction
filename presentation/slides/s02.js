@@ -150,13 +150,6 @@
 @keyframes s2-pulse { 50% { stroke-width:10; stroke-opacity:.35; } }
 </style>
 <svg width="1440" height="650" viewBox="0 0 1440 650">${pipeline()}${causes()}${map()}${shield()}</svg>`,
-    notes: [
-      "The image is encoded, projected into the language model, then decoded. Out comes yes.",
-      "One possible cause: the visual encoder passes on misleading features, evidence for something absent.",
-      "Another: the features are fine, but the language model follows a familiar association. Same answer. Causes also interact, so the output cannot tell us which.",
-      "A recent review by Kehkashan and colleagues organises the responses. Benchmarks such as POPE measure the errors. Five detection families flag risky claims. Mitigation changes the outcome: through data and training, which alter the weights, through architecture, or at inference and by verification.",
-      "We picked SHIELD. The review discusses it under visual encoders. Reading the method, we also place it at inference: it corrects visual tokens and contrasts scores while the weights stay frozen."
-    ],
     onStep(el, step, instant) {
       const svg = el.querySelector("svg"), pipe = svg.querySelector(".pipe");
       svg.dataset.s = step;

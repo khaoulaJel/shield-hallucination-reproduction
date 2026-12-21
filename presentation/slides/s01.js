@@ -63,13 +63,6 @@
   <h2>Cross-examining the eye</h2>
   <p>Can we stop false object claims <em>at inference time</em>, with <em>frozen weights</em>,<br>without losing real objects?</p>
 </div>`,
-    notes: [
-      "A case from our own runs: an ordinary office desk. A screen, two speakers, a keyboard, a mouse.",
-      "We ask one simple question. Is there a cell phone in the image?",
-      "LLaVA one point five, seven billion, says yes.",
-      "The benchmark label says no. There is no phone to find, yet the model asserted one.",
-      "SHIELD answers no to the same question. So our talk is a cross-examination of the model's eye. Can we stop false object claims at inference time, without retraining, and without losing the objects that really are there?"
-    ],
     onStep(el, step, instant) {
       const q = el.querySelector(".q");
       clearInterval(q._t);
