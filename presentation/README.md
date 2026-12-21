@@ -1,7 +1,8 @@
 # Cross-examining the eye: SHIELD on POPE COCO
 
-- [Slides (PDF)](slides.pdf)
-- Animated version: open `index.html` in Chrome or Edge. It runs offline.
+- [Slides (PDF)](Jellal_Benfellah_SHIELD_Reproduction_Slides.pdf)
+- [Animated slides](Jellal_Benfellah_SHIELD_Reproduction.html): download and open in Chrome or Edge.
+- Animation source: `index.html`, which runs offline.
 
 | Key | Action |
 |---|---|

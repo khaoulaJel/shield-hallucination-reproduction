@@ -4,7 +4,7 @@
 
 Vision-language models sometimes report objects that are not in the image. SHIELD ([Huang et al., ICLR 2026](https://arxiv.org/pdf/2510.16596v2)) claims to reduce this at inference time, without updating any model weights. We reproduced that claim on LLaVA-1.5 7B using the authors' released code.
 
-**[Brief (PDF)](brief/SHIELD_Research_Brief.pdf) · [Slides (PDF)](presentation/slides.pdf) · [Full report](results/FINAL_REPORT.md) · [Method](METHOD.md) · [How to run](REPRODUCE.md)**
+**[Brief (PDF)](brief/SHIELD_Research_Brief.pdf) · [Slides (PDF)](presentation/Jellal_Benfellah_SHIELD_Reproduction_Slides.pdf) · [Full report](results/FINAL_REPORT.md) · [Method](METHOD.md) · [How to run](REPRODUCE.md)**
 
 ## Result in one table
 

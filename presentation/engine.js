@@ -41,7 +41,7 @@
     el.querySelectorAll("[data-until]").forEach(n => n.classList.toggle("off", s > +n.dataset.until));
     if (d.onStep) d.onStep(el, s, instant);
     if (d.reviewed) {
-      const showReviewed = d.reviewedOnly || (!source && (s >= (d.steps || 0) || (d.n === 4 && s === 0)));
+      const showReviewed = d.reviewedOnly || (!source && s >= (d.steps || 0));
       d.reviewed.classList.toggle("visible", showReviewed);
     }
   }
