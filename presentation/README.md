@@ -2,7 +2,7 @@
 
 ## Animated slides
 
-[Download the self-contained HTML deck](https://github.com/khaoulaJel/shield-hallucination-reproduction/raw/refs/heads/main/presentation/Jellal_Benfellah_SHIELD_Reproduction.html). Open the saved file in Chrome or Edge for the staged reveals and transitions. The downloaded deck runs offline.
+Open the [self-contained HTML deck](Jellal_Benfellah_SHIELD_Reproduction.html) on GitHub and choose **Download raw file**. Open the saved `.html` file in Chrome or Edge for the staged reveals and transitions. The downloaded deck runs offline.
 
 | Key | Action |
 |---|---|
