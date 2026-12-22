@@ -4,7 +4,7 @@
 
 SHIELD mitigates object hallucinations in vision-language models at inference time with frozen model weights. Using the authors' released implementation, we evaluated whether SHIELD improves accuracy and positive-class F1 over vanilla LLaVA-1.5 7B on POPE COCO. [Huang et al., ICLR 2026](https://arxiv.org/pdf/2510.16596v2)
 
-**[Research brief (PDF)](brief/SHIELD_Research_Brief.pdf) · [Animated presentation](https://khaoulajel.github.io/shield-hallucination-reproduction/) · [Slides (PDF)](presentation/Jellal_Benfellah_SHIELD_Reproduction_Slides.pdf) · [Full report](results/FINAL_REPORT.md) · [Methods](METHOD.md) · [Reproduction protocol](REPRODUCE.md)**
+**[Research brief (PDF)](brief/SHIELD_Research_Brief.pdf) · [Animated PowerPoint presentation](presentation/Jellal_Benfellah_SHIELD_Reproduction.pptx) · [Full report](results/FINAL_REPORT.md) · [Methods](METHOD.md) · [Reproduction protocol](REPRODUCE.md)**
 
 ## Primary results
 
@@ -28,7 +28,7 @@ The intervals condition on the saved seed-42 predictions. [Figure caption and ve
 
 ## How SHIELD works
 
-![SHIELD pipeline: caption-guided re-weighting, noise subtraction and contrastive decoding](presentation/assets/reviewed/slide-04.webp)
+![SHIELD pipeline: caption-guided re-weighting, noise subtraction and contrastive decoding](results/figures/shield-pipeline.webp)
 
 ## Caption information in the released implementation
 
@@ -57,6 +57,6 @@ The causes of the remaining gap are unresolved. We did not ablate SHIELD's compo
 | `patches/pope-run.patch` | The change to the authors' launcher: vanilla switch, smoke limit, output routing |
 | `check_pope.py`, `compare_pope.py`, `paired_errors.py`, `analyze_pope.py` | Validation and analysis scripts |
 | [reference/table3.csv](reference/table3.csv) | Published values |
-| [presentation/](presentation/README.md) | Animated presentation, PDF slides and source |
+| [presentation/](presentation/) | Final animated PowerPoint with speaker notes and Q&A appendix |
 
 Upstream code: [hukcc/SHIELD](https://github.com/hukcc/SHIELD/tree/0a60786da6a6e52c15babc9501984df7eb05a166), pinned at `0a60786`, Apache-2.0. Survey: [Kehkashan et al., Artificial Intelligence Review](https://link.springer.com/article/10.1007/s10462-026-11759-4).
