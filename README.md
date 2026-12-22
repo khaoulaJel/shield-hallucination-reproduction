@@ -1,23 +1,36 @@
 # Reproducing SHIELD on POPE COCO
 
-Does the released, complete SHIELD method improve positive-class F1 and accuracy over unmodified LLaVA-1.5 7B on POPE COCO without training? The first target is the complete Random split. Popular and Adversarial follow once that paired run is validated. The published Random gains are 9.8 percentage points in F1 and 8.1 in accuracy. [Paper, Table 3](https://arxiv.org/pdf/2510.16596v2#page=8)
+This project tests whether full, training-free SHIELD improves accuracy and positive-class F1 over vanilla LLaVA-1.5 7B on the three POPE COCO splits in Table 3. The completed reproduction used the authors' launcher and evaluator with pinned checkpoints. It generated **18,000 primary answers across six full runs**, plus **3,000 answers in a separate learning-rate sensitivity run**. All seven answer files were rescored locally after matching question IDs, image IDs and prompts to the original benchmark. [Paper, Table 3](https://arxiv.org/pdf/2510.16596v2#page=8) · [Run records and verification](results/EVIDENCE.md#run-records-and-verification)
 
 [Published values](reference/table3.csv) transcribe all 32 LLaVA entries from Table 3, including the printed averages. The paper calls SHIELD “Ours.” The literature context is inference-time mitigation in multimodal models. [Kehkashan et al. review](https://link.springer.com/article/10.1007/s10462-026-11759-4)
 
-## Status
+## What the replication found
 
-December 15, 2026. All six primary runs completed on RWTH CLAIX-2023. SHIELD improved macro-average accuracy by 5.02 percentage points and positive-class F1 by 6.53 points. False positives fell on Random and rose on Popular and Adversarial. [Reproduced results and analysis](results/README.md) · [Progress log](PROGRESS.md)
+All six primary runs completed on RWTH CLAIX-2023. The reproduced gains were positive on every split and smaller than the corresponding gains in Table 3. Gains below are in percentage points. [Full scores and deviations](results/FINAL_REPORT.md#definitive-primary-results)
+
+| POPE COCO split | Accuracy gain, paper → reproduced | F1 gain, paper → reproduced | Change in false positives |
+|---|---:|---:|---:|
+| Random | +8.10 → +6.50 | +9.80 → +7.86 | −14 |
+| Popular | +5.60 → +5.03 | +7.60 → +6.50 | +30 |
+| Adversarial | +3.60 → +3.53 | +6.10 → +5.22 | +74 |
+| Macro-average | **+5.70 → +5.02** | **+7.80 → +6.53** | |
+
+SHIELD answered 180–181 more present-object questions correctly per split. False assertions increased on Popular and Adversarial, so the accuracy and F1 gains capture a trade-off between object recovery and false assertions. The paired image bootstrap supports positive gains for these fixed seed-42 predictions. SHIELD's inference loop took 8.59–8.77× as long as vanilla's. [Paired outcomes](results/FINAL_REPORT.md#recognition-false-assertions-and-paired-outcomes) · [Bootstrap](results/FINAL_REPORT.md#statistical-uncertainty) · [Runtime](results/FINAL_REPORT.md#computational-overhead)
+
+The released POPE launcher uses a learning rate of 0.14, while the paper states 0.02. A separate Random run at 0.02 widened the gap to the printed scores for both metrics. The actual Table 3 setting remains unresolved. [Controlled sensitivity comparison](results/FINAL_REPORT.md#learning-rate-sensitivity)
 
 ## Start here
 
 | If you want to | Read |
 |---|---|
-| Understand the claim, baseline and implementation choices | [Method and evaluation](METHOD.md) |
+| Read the one-page research brief | [Research brief (PDF)](brief/SHIELD_Research_Brief.pdf) |
 | Read the authoritative scientific report | [Final reproduction report](results/FINAL_REPORT.md) |
+| Trace the results to the actual jobs, logs and raw predictions | [Run records and CPU-only verification](results/EVIDENCE.md#run-records-and-verification) |
+| Understand the claim, baseline and implementation choices | [Method and evaluation](METHOD.md) |
 | Reuse evidence or prepare for individual questions | [Figure and evidence index](results/EVIDENCE.md) and [technical defense guide](TECHNICAL_DEFENSE.md) |
 | See the authors' target numbers | [Published Table 3 values](reference/table3.csv) |
 | Set up or submit jobs on RWTH | [RWTH instructions](RWTH.md) |
-| Check what has been run and validated | [Progress](PROGRESS.md) and [reproduced results](results/README.md) |
+| Follow the setup, troubleshooting and validation milestones | [Progress log](PROGRESS.md) |
 
 ## Set up the GPU host
 
