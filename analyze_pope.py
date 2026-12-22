@@ -79,6 +79,21 @@ def accuracy_f1_gains(counts):
     return (accuracy[..., 1] - accuracy[..., 0]) * 100, (f1[..., 1] - f1[..., 0]) * 100
 
 
+def paired_image_bootstrap(splits):
+    images = next(iter(splits.values()))[0]
+    if any(data[0] != images for data in splits.values()):
+        raise SystemExit("Across-split bootstrap requires the same original image IDs")
+
+    matrices = np.stack([data[1] for data in splits.values()], axis=1)
+    weights = np.random.default_rng(BOOTSTRAP_SEED).multinomial(
+        len(images), np.full(len(images), 1 / len(images)), size=RESAMPLES
+    )
+    sample_counts = (weights @ matrices.reshape(len(images), -1)).reshape(
+        RESAMPLES, len(splits), 2, len(CONFUSION_FIELDS)
+    )
+    return accuracy_f1_gains(matrices.sum(axis=0)), accuracy_f1_gains(sample_counts)
+
+
 def rate(numerator, denominator):
     return f"{numerator}/{denominator} ({numerator / denominator:.2%})" if denominator else "—"
 
@@ -111,19 +126,7 @@ def main():
     requested = set(args.split or SPLITS)
     splits = {split: load_split(args.upstream, args.results, split)
               for split in SPLITS if split in requested}
-    images = next(iter(splits.values()))[0]
-    if any(data[0] != images for data in splits.values()):
-        raise SystemExit("Across-split bootstrap requires the same original image IDs")
-
-    matrices = np.stack([data[1] for data in splits.values()], axis=1)
-    weights = np.random.default_rng(BOOTSTRAP_SEED).multinomial(
-        len(images), np.full(len(images), 1 / len(images)), size=RESAMPLES
-    )
-    sample_counts = (weights @ matrices.reshape(len(images), -1)).reshape(
-        RESAMPLES, len(splits), 2, len(CONFUSION_FIELDS)
-    )
-    gains = accuracy_f1_gains(matrices.sum(axis=0))
-    sampled = accuracy_f1_gains(sample_counts)
+    gains, sampled = paired_image_bootstrap(splits)
     print("# POPE caption association and paired image bootstrap\n")
     print("## Accuracy and F1 gains with 95% image bootstrap intervals\n")
     print("| Split | Accuracy gain (pp) | 95% interval (pp) | F1 gain (pp) | 95% interval (pp) |")

@@ -70,7 +70,7 @@ For each of 10,000 replicates, NumPy's random generator with seed `20261215` dra
 | Adversarial | +3.53 [2.17, 4.87] | +5.22 [3.79, 6.65] |
 | Macro-average | +5.02 [3.94, 6.11] | +6.53 [5.26, 7.81] |
 
-All intervals are conditional on the saved seed-42 predictions. They quantify image-resampling uncertainty, with no coverage claim across seeds, models or datasets. [Bootstrap output and caption methods](secondary-analysis.md)
+All intervals are conditional on the saved seed-42 predictions and quantify uncertainty from resampling images. Variation across decoding seeds, models and datasets remains unmeasured. [Published and reproduced gains](figures/README.md#published-and-reproduced-gains) · [Bootstrap output and caption methods](secondary-analysis.md)
 
 ## Computational overhead
 

@@ -1,6 +1,6 @@
 # POPE COCO reproduction results
 
-[Definitive reproduction report](FINAL_REPORT.md) · [Figures](figures/README.md)
+[Reproduction report](FINAL_REPORT.md) · [Run evidence](EVIDENCE.md) · [Figures](figures/README.md)
 
 All six primary runs completed on RWTH CLAIX-2023 with seed 42. Each evaluated 3,000 newly generated predictions with the unchanged official evaluator. Both methods used the same model checkpoint, benchmark inputs, and environment. The release configuration used attack learning rate 0.14. The reproduction supports the claim that SHIELD improves object-existence accuracy and F1 on these splits for this seed. [Method and run configuration](../METHOD.md) · [Random audit and examples](random/REPORT.md)
 
@@ -13,7 +13,7 @@ All six primary runs completed on RWTH CLAIX-2023 with seed 42. Each evaluated 3
 
 Reproduced averages use the unrounded split scores. Published gains use the printed Table 3 values. The [complete comparison](comparison.md) lists all reference and reproduced scores, signed and absolute deviations, and confusion counts. The gains decrease from Random to Popular to Adversarial in both sets of results. Vanilla exceeded the published baseline for every split and metric. The learning rate and GPU differ from the paper's stated setup, and the runs do not identify a cause of the remaining numerical gaps. [Original Table 3](https://arxiv.org/pdf/2510.16596v2#page=8)
 
-## What changed in the answers
+## Paired prediction outcomes
 
 | Split | SHIELD corrections / regressions | Δ true positives | Δ false positives | Δ evaluator yes-rate |
 |---|---:|---:|---:|---:|

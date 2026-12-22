@@ -1,8 +1,8 @@
-# Presentation evidence
+# Replication evidence
 
-| Item | Reusable material |
+| Analysis | Evidence |
 |---|---|
-| Definitive primary table and gain comparison | [Final report table](FINAL_REPORT.md#definitive-primary-results) and [full comparison](comparison.md) |
+| Primary results and gain comparison | [Final report table](FINAL_REPORT.md#definitive-primary-results) · [Full comparison](comparison.md) · [Gain and uncertainty figure](figures/README.md#published-and-reproduced-gains) |
 | False-positive and false-negative changes | [Vector figure and caption](figures/README.md) |
 | Caption association with denominators | [Vector figure and caption](figures/README.md) |
 | Computational overhead | [Compact runtime table](FINAL_REPORT.md#computational-overhead) |
@@ -11,7 +11,7 @@
 
 ## Run records and verification
 
-Each directory contains 3,000 raw answers, exact metrics, evaluator output, the launcher trace, package versions and provenance. All six primary Slurm jobs exited with code zero. They account for **2 h 16 min 59 s of summed elapsed job time on one H100 per job**, excluding queue time, setup, smoke jobs, the sensitivity run and caption generation. This sum measures compute job time. Some jobs overlapped. [Random Slurm records](random/slurm-status.txt) · [Popular Slurm records](popular/slurm-status.txt) · [Adversarial Slurm records](adversarial/slurm-status.txt)
+Each directory contains 3,000 raw answers, exact metrics, evaluator output, the launcher trace, package versions and provenance. All six primary Slurm jobs exited with code zero and recorded **2 h 16 min 59 s of cumulative elapsed job time** on one H100 per job. The sum includes overlapping jobs and excludes queue time, setup, smoke tests, the sensitivity run and caption generation. [Random Slurm records](random/slurm-status.txt) · [Popular Slurm records](popular/slurm-status.txt) · [Adversarial Slurm records](adversarial/slurm-status.txt)
 
 | Split | Vanilla evidence | SHIELD evidence |
 |---|---|---|
@@ -30,7 +30,7 @@ git -C upstream/SHIELD checkout --detach 0a60786da6a6e52c15babc9501984df7eb05a16
 python -m pip install tqdm==4.67.1
 ```
 
-The validator checks all row alignments and runs the authors' evaluator. The diff checks the exact metrics and hashes against the archive, ignoring platform-specific carriage returns. The script prints its success message only after all seven records agree.
+The validator checks the alignment of every prediction with the benchmark and reruns the authors' evaluator. The comparison checks the exact metrics and file hashes against the archive.
 
 ```bash
 (
