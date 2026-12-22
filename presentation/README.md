@@ -2,14 +2,7 @@
 
 ## Animated slides
 
-Open the [self-contained HTML deck](Jellal_Benfellah_SHIELD_Reproduction.html) on GitHub and choose **Download raw file**. Open the saved `.html` file in Chrome or Edge for the staged reveals and transitions. The downloaded deck runs offline.
-
-| Key | Action |
-|---|---|
-| Right, Space, click | Next step |
-| Left | Previous step |
-| S / A | Next / previous slide |
-| F | Full screen |
+The [animated presentation (HTML)](Jellal_Benfellah_SHIELD_Reproduction.html) includes the staged reveals and transitions used in the talk. A local copy runs offline in a browser.
 
 ## Static slides and source
 
