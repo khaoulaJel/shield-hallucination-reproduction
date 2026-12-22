@@ -1,6 +1,6 @@
 # POPE COCO reproduction results
 
-[Definitive reproduction report](FINAL_REPORT.md) · [Presentation evidence and vector figures](EVIDENCE.md) · [Individual technical defense guide](../TECHNICAL_DEFENSE.md)
+[Definitive reproduction report](FINAL_REPORT.md) · [Figures](figures/README.md)
 
 All six primary runs completed on RWTH CLAIX-2023 with seed 42. Each evaluated 3,000 newly generated predictions with the unchanged official evaluator. Both methods used the same model checkpoint, benchmark inputs, and environment. The release configuration used attack learning rate 0.14. The reproduction supports the claim that SHIELD improves object-existence accuracy and F1 on these splits for this seed. [Method and run configuration](../METHOD.md) · [Random audit and examples](random/REPORT.md)
 

@@ -12,12 +12,12 @@ sinfo -h -p c23g -o '%P %a %l %G'
 sbatch --test-only -p c23g --gres=gpu:1 -c 4 --mem=32G -t 00:30:00 --wrap=true
 ```
 
-Transfer the private repository checkout using your authorized GitHub connection or a local archive containing only tracked project files. The provided starter archive can be copied with `scp` and unpacked from the existing authenticated shell:
+Copy the repository to the cluster, for example with `git clone` or an archive of the tracked files:
 
 ```bash
 mkdir -p "$HPCWORK/shield-reproduction"
 cd "$HPCWORK/shield-reproduction"
-tar -xzf "$HOME/shield-rwth.tar.gz"
+tar -xzf "$HOME/shield-reproduction.tar.gz"
 mkdir -p runs/slurm
 ```
 
@@ -38,7 +38,6 @@ sbatch -p c23g --gres=gpu:1 -c 4 --mem=32G -t 00:30:00 \
 
 Use `squeue --me` for queue state, `tail -f runs/slurm/<job-log>` for live execution and `sacct -j <job-id> --format=JobID,JobName,State,Elapsed,ExitCode,MaxRSS` once the job starts or finishes. MaxRSS describes host RAM. GPU memory comes from GPU monitoring or scheduler accounting if available. The smoke should write 12 aligned answers for each method. Verify the logs and estimate the full wall time from measured throughput before requesting longer jobs. [RWTH job management](https://help.itc.rwth-aachen.de/service/rhr4fjjutttf/article/85b21b312bfb48b290043083d2a34b8f/)
 
-If the smoke used an earlier starter archive, extract the current production archive into the same checkout after the smoke finishes. It updates tracked scripts and adds the archive's Git revision for provenance. It leaves the staged upstream source, environment, models, benchmark images and previous run outputs in place. No second setup job is needed.
 
 Submit the two complete Random jobs with `bash run_pope.sh full random vanilla` and `bash run_pope.sh full random shield` as the Slurm payloads, using one H100 per job. Specify wall time using measured smoke throughput and allowance for model loading and per-image variation. Preserve interrupted outputs. Rerun a failed comparison with a new attempt number. A pair is complete only when both evaluations report 3,000 aligned predictions and produce metrics JSON.
 
