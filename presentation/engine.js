@@ -33,7 +33,7 @@
   const q = new URLSearchParams(location.search);
   const print = q.has("print");
   const only = q.get("only"); // ?print&only=6 renders a single page
-  const MAIN = 8; // eight talk slides, then the closing slide and backup pages
+  const MAIN = 9; // nine talk slides, then the closing slide and backup pages
 
   function apply(i, s, instant) {
     const d = slides[i], el = d.el;
@@ -57,14 +57,15 @@
 
   function start() {
     slides.sort((a, b) => a.n - b.n);
-    if (only) slides.splice(0, slides.length, ...slides.filter(d => String(d.n) === only));
+    slides.forEach((d, i) => { d.page = i + 1; });
+    if (only) slides.splice(0, slides.length, ...slides.filter(d => String(d.page) === only));
     const stage = document.getElementById("stage");
     slides.forEach((d, i) => {
       const el = document.createElement("section");
-      el.className = "slide"; el.id = d.label ? "a10" : "s" + d.n;
+      el.className = "slide"; el.id = d.id || (d.label ? "a10" : "s" + d.n);
       el.innerHTML = (d.kicker ? "<div class='kicker'>" + d.kicker + "</div>" : "") +
         (d.title ? "<h1 class='title'>" + d.title + "</h1>" : "") + d.html +
-        (d.cite ? "<div class='cite'>" + d.cite + "</div>" : "") + "<div class='num'>" + (d.label || (d.n <= MAIN ? d.n + " / " + MAIN : "")) + "</div>";
+        (d.cite ? "<div class='cite'>" + d.cite + "</div>" : "") + "<div class='num'>" + (d.label || (d.page <= MAIN ? d.page + " / " + MAIN : "")) + "</div>";
       // the closing slide and the earlier backup pages are shown from their rendered pages
       if (d.reviewedOnly) {
         const img = document.createElement("img");
@@ -95,4 +96,3 @@
     show((+q.get("slide") || 1) - 1, +q.get("step") || 0, true);
   }
 })();
-
