@@ -10,7 +10,7 @@
     </div>`;
 
   Deck.slide({
-    n: 3, seconds: 40,
+    n: 3, seconds: 45,
     kicker: "Why blame the visual encoder?",
     title: "Three symptoms, three cross-examination questions",
     cite: "Huang et al., SHIELD, ICLR 2026: §3.1, Fig. 2a–c; Appendix D.1, Table 22",

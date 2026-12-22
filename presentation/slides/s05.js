@@ -40,7 +40,7 @@
       t(96, 398, "✓ person", 20, "clean", mid) + t(96, 424, "✓ bicycle", 20, "clean", mid) + t(96, 450, "✓ car", 20, "clean", mid) +
       t(96, 478, "present", 18, "muted", mid) +
       wire("M184 275 C205 275 200 158 225 158", "muted") + wire("M184 275 L225 275", "muted") + wire("M184 275 C205 275 200 392 225 392", "muted") +
-      t(460, 118, "Same images, same present objects. Only the <tspan style='fill:var(--pert)'>absent</tspan> ones change.", 18, "text", mid) +
+      t(460, 118, "Same positive pairs; <tspan style='fill:var(--pert)'>negative</tspan> selection differs.", 18, "text", mid) +
       lane(132, "Random", "any absent category", ["sheep", "broccoli", "tennis racket"]) +
       lane(246, "Popular", "frequent categories", ["dining table", "chair", "cup"]) +
       lane(360, "Adversarial", "co-occur with what is there", ["dining table", "motorcycle", "truck"]) +
@@ -85,7 +85,7 @@
     "</svg>";
 
   Deck.slide({
-    n: 5, seconds: 45, kicker: "Our replication · design", title: "One claim, fixed in advance, tested as a paired experiment",
+    n: 5, seconds: 60, kicker: "Our replication · design", title: "One claim, fixed in advance, tested as a paired experiment",
     cite: "Huang et al., ICLR 2026, Table 3 · code @0a60786 · our METHOD.md, pope-run.patch · example: image 000000429109",
     steps: 3,
     html: "<style>#s5 svg text{font-family:var(--sans)} #s5 svg .mono{font-family:var(--mono)}</style><div class='body'>" + svg + "</div>",

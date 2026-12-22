@@ -66,7 +66,7 @@
   const cell = (i, step, html) => "<div class='cell mono' data-col='" + i + "' data-step='" + step + "'>" + html + "</div>";
 
   Deck.slide({
-    n: 7, seconds: 90, steps: 4,
+    n: 7, seconds: 85, steps: 4,
     kicker: "Our results · paired answers",
     title: "Higher F1 does not guarantee fewer hallucinations",
     cite: "Our measurement · LLaVA-1.5 7B vs SHIELD on POPE COCO, one seed (42) · 3,000 questions per split, one dot each · net change = SHIELD minus vanilla",
@@ -78,7 +78,7 @@
       "#s7 .who{position:absolute;top:394px;right:0;font:600 22px var(--sans)}" +
       "#s7 .legend{position:absolute;top:398px;left:0;font-size:18px}" +
       "#s7 .legend i{display:inline-block;width:12px;height:12px;border-radius:6px;margin:0 8px 0 0}" +
-      "#s7 .board{position:absolute;left:0;top:434px;width:930px;display:grid;grid-template-columns:330px repeat(3,200px);row-gap:6px;align-items:center}" +
+      "#s7 .board{position:absolute;left:0;top:430px;width:930px;display:grid;grid-template-columns:330px repeat(3,200px);row-gap:2px;align-items:center}" +
       "#s7 .row{font-size:19px}" +
       "#s7 .cell{font-size:32px;text-align:center;border-radius:8px;padding:2px 0}" +
       "#s7 .cell.head{font:600 20px var(--sans)}" +
@@ -87,6 +87,8 @@
       "#s7 .ask{position:absolute;left:965px;top:424px;width:475px;height:222px;border-color:var(--cap);padding:14px 20px}" +
       "#s7 .ask h3{font:400 30px/1.2 var(--serif);color:var(--cap);margin-bottom:8px}" +
       "#s7 .ask p{font-size:18px;line-height:1.4}" +
+      "#s7 .ask .cost{font-size:17px;line-height:1.45;border-top:1px solid var(--line);margin-top:9px;padding-top:8px} #s7 .ask .cost b{color:var(--cap)}" +
+      "#s7 .acc{position:absolute;left:0;top:611px;width:930px;font:600 20px var(--sans);color:var(--clean);background:#e2efe8;border:2px solid var(--clean);border-radius:8px;padding:6px 18px}" +
       "</style>" +
       "<div class='body'>" +
       "<div class='phead' style='left:0'>Object is <b>present</b></div>" +
@@ -108,8 +110,9 @@
         "</span> → <span class='cap'>" + yesRate("shield", i).toFixed(1) + "%</span></div>").join("") +
       "</div>" +
       "<div class='card ask' data-step='4'><h3>Is SHIELD partly just saying “Yes” more?</h3>" +
-      "<p>The yes-rate rises on all three splits, and passes 50% on Adversarial.<br>" +
-      "<span class='muted'>Not the whole story: on Random, misses <i>and</i> false “Yes” both fall.</span></p></div>" +
+      "<p>The yes-rate rises on all splits. On Random, misses and false “Yes” both fall.</p>" +
+      "<div class='cost'><b>8.6–8.8× vanilla question-loop time</b><br><span class='muted'>H100; excludes caption generation and setup.</span></div></div>" +
+      "<div class='acc' data-step='3'>Adversarial accuracy gain = (180 − 74) / 3,000 = +3.53 pp</div>" +
       "</div>",
     init(el) {
       ctx = el.querySelector("canvas").getContext("2d");

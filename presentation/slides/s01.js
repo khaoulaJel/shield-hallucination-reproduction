@@ -14,7 +14,7 @@
   }
 
   Deck.slide({
-    n: 1, seconds: 50, steps: 4,
+    n: 1, seconds: 35, steps: 4,
     cite: "Our run: POPE COCO Adversarial, question 522, image COCO_val2014_000000353096 · hand-picked for clarity: on this split SHIELD fixed 68 false “Yes” and introduced 142",
     html: `
 <style>

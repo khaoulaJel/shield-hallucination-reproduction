@@ -59,8 +59,7 @@ body.print #hud, body.print #progress { display: none !important; }
 .slide#s8 .final .pop { font-weight: 700; }
 
 
-/* Reviewed final states are rendered from the submission PDF; original
-   HTML/SVG animations remain available on their intermediate steps. */
+/* Closing slide and backup pages rendered from the submission PDF. */
 .reviewed-slide {
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: fill; visibility: hidden; opacity: 0; z-index: 5; pointer-events: none;

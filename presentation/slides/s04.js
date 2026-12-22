@@ -89,7 +89,7 @@
     { n: ["img", "cap", "q3"], e: ["imgp", "capq3"], p: ["imgp", "capq3"], z: "q3" },
     { n: ["llmc", "llmp", "con", "ans", "pjc", "pjp"], e: ["zc", "zp", "out"], p: ["zc", "zp"], z: "con" },
     { n: Object.keys(NODES), e: [...ALL_CLEAN, ...ALL_PERT, "out", "capq1", "capq3", "thread"],
-      p: [...ALL_CLEAN, ...ALL_PERT, "out", "thread"] }
+      p: [] }
   ];
 
   function scene(p, x, y, s) { /* schematic input image, side s */
@@ -352,7 +352,7 @@
     T(g, 36, 620, "Keep an eye on this amber token. It comes back.", 28, C.cap, { f: "serif" });
     lf.render = t => chips.forEach((c, i) => {
       const k = seg(t, 0.1 + i * 0.07, 0.45 + i * 0.07);
-      c.setAttribute("transform", "translate(" + lerp(250 - (584 + i * 84), 0, k) + "," + lerp(-170, 0, k) + ")");
+      c.setAttribute("transform", "translate(0," + lerp(22, 0, k) + ")");
       op(c, seg(t, 0.05 + i * 0.07, 0.15 + i * 0.07));
     });
     return lf;
@@ -471,21 +471,103 @@
     return lf;
   }
 
-  /* final compact equation set, between the two lanes */
-  function finalEq(svg) {
-    const g = G(svg);
-    const row = (y, tag, color, eq, size) => {
-      R(g, 346, y - 27, 66, 36, C.bg, { rx: 8, style: "fill:var(--bg);stroke:" + color + ";stroke-width:2" });
-      T(g, 379, y - 2, tag, 20, color, { a: "middle", w: 700 });
-      T(g, 428, y, eq, size || 30, C.text, { f: "serif" });
+  /* step 7: the whole method on one page, built in reading order */
+  function overview(svg) {
+    const g = G(svg, { class: "ov" });
+    R(g, -10, -12, 1460, 672, C.bg);
+    const part = d => G(g, { class: "p", style: "animation-delay:" + d + "s" });
+    const txt = (p, x, y, s, size, fill, o) => T(p, x, y, s, size, fill, o);
+    const card = (p, x, y, w, h, color, title, lines) => {
+      R(p, x, y, w, h, C.panel, { rx: 13, style: "fill:var(--panel);stroke:" + color + ";stroke-width:2" });
+      const top = y + (h - (30 + lines.length * 22)) / 2 + 22;
+      txt(p, x + w / 2, top, title, 22, color === C.line ? C.text : color, { a: "middle", w: 700 });
+      lines.forEach((l, i) => txt(p, x + w / 2, top + 28 + i * 22, l, 17, C.muted, { a: "middle" }));
     };
-    row(260, "Q1", C.clean, "W_{i} = n_{i}^{3} if n_{i}^{3} > 0.5, else 0   (n: caption match)");
-    row(313, "Q2", C.noise, "F̃ = F ⊙ (1 + W) − 0.1 · mean_{32} E(noise)");
-    row(366, "Q3", C.pert, "δ: Adam ↓ CLIP(v + 12δ, caption),  |δ| ≤ 0.14");
-    L(g, "M346,393 H1140", C.line, 2);
-    T(g, 428, 437, "z = 3 · z_{clean} − 2 · z_{pert}", 40, C.text, { f: "serif" });
-    T(g, 930, 434, "if z_{clean} ≥ max + ln 0.35", 24, C.muted, { f: "serif" });
-    T(g, 428, 479, "code only: caption tokens also enter the clean prompt", 22, C.cap);
+    const arrow = (p, d, color, head) => {
+      L(p, d, color, 2.5, { class: "flow" });
+      const [x, y, dir] = head;
+      E("path", { d: dir === "d" ? "M" + (x - 6) + "," + (y - 9) + " L" + x + "," + y + " L" + (x + 6) + "," + (y - 9) + " Z"
+        : "M" + (x - 9) + "," + (y - 6) + " L" + x + "," + y + " L" + (x - 9) + "," + (y + 6) + " Z", style: "fill:" + color }, p);
+    };
+
+    const a = part(0);
+    txt(a, 0, 8, "Preliminary pass: one naive caption per image", 21, C.cap, { w: 700 });
+    scene(a, 0, 26, 84);
+    arrow(a, "M94,68 H131", C.cap, [132, 68]);
+    card(a, 133, 26, 277, 84, C.cap, "Vanilla LLaVA", ["“Please describe this image”"]);
+    arrow(part(.25), "M410,68 H450", C.cap, [451, 68]);
+    card(part(.3), 452, 26, 340, 84, C.cap, "Naive caption", ["“A dog with a ball” (example)"]);
+    arrow(part(.55), "M792,68 H831", C.cap, [832, 68]);
+    card(part(.6), 833, 26, 274, 84, C.cap, "CLIP text encoder", ["Encodes the caption"]);
+    arrow(part(.85), "M1107,68 H1144", C.cap, [1145, 68]);
+    card(part(.9), 1146, 26, 294, 84, C.cap, "Caption tokens", ["Compare with visual tokens"]);
+    const guide = part(1.15);
+    arrow(guide, "M1293,110 V128 H396 V178", C.cap, [396, 179, "d"]);
+    txt(guide, 846, 148, "Semantic guide to the visual features, not ground truth", 17, C.cap, { a: "middle" });
+
+    const c = part(1.4);
+    txt(c, 0, 168, "CLEAN branch", 18, C.clean, { w: 700 });
+    card(c, 0, 180, 203, 106, C.line, "Encode image", ["Original image", "576 tokens × 1,024-d"]);
+    arrow(c, "M203,233 H241", C.clean, [242, 233]);
+    card(part(1.65), 243, 180, 306, 106, C.clean, "Q1  Re-weight", ["Match caption tokens", "Boost the strongest patches"]);
+    arrow(part(1.85), "M549,233 H583", C.clean, [584, 233]);
+    card(part(1.9), 585, 180, 276, 106, C.noise, "Q2  Subtract", ["Subtract average noise", "features from visual tokens"]);
+    arrow(part(2.1), "M861,233 H895", C.clean, [896, 233]);
+    const llm = part(2.15);
+    card(llm, 897, 180, 192, 106, C.clean, "Proj. + LLM", ["Corrected logits", "Same question"]);
+    arrow(llm, "M1089,233 H1155", C.clean, [1156, 233]);
+
+    const band = part(2.4);
+    R(band, 0, 306, 1089, 42, "#efe4cc", { rx: 9, class: "band", style: "fill:#efe4cc;stroke:var(--cap)" });
+    txt(band, 18, 333, "Released code: selected caption embeddings also enter the clean LLM input", 19, C.cap);
+
+    const q = part(2.7);
+    txt(q, 0, 378, "PERTURBED branch", 18, C.pert, { w: 700 });
+    card(q, 0, 392, 203, 104, C.line, "Image + caption", ["Same initial image", "and naive caption"]);
+    arrow(q, "M203,444 H241", C.pert, [242, 444]);
+    card(part(2.95), 243, 392, 306, 104, C.pert, "Q3  Perturb image", ["Optimize a disturbance", "Reduce CLIP caption match"]);
+    arrow(part(3.15), "M549,444 H583", C.pert, [584, 444]);
+    card(part(3.2), 585, 392, 276, 104, C.line, "Visual encoder", ["Attacked image", "features, same weights"]);
+    arrow(part(3.4), "M861,444 H895", C.pert, [896, 444]);
+    const llm2 = part(3.45);
+    card(llm2, 897, 392, 192, 104, C.pert, "Proj. + LLM", ["Perturbed logits", "Same question"]);
+    arrow(llm2, "M1089,444 H1155", C.pert, [1156, 444]);
+
+    const d = part(3.7);
+    R(d, 1157, 180, 283, 316, C.panel, { rx: 13, style: "fill:var(--panel);stroke:var(--text);stroke-width:2.5" });
+    txt(d, 1298, 214, "Contrastive decoding", 22, C.text, { a: "middle", w: 700 });
+    txt(d, 1298, 243, "clean vs perturbed logits", 17, C.muted, { a: "middle" });
+    L(d, "M1178,262 H1418", C.line, 1.5);
+    txt(d, 1298, 296, "3 × clean − 2 × perturbed", 22, C.text, { a: "middle", f: "serif" });
+    txt(d, 1298, 326, "Keep plausible clean tokens", 17, C.muted, { a: "middle" });
+    txt(d, 1298, 350, "p ≥ 0.35 × max clean p", 17, C.muted, { a: "middle" });
+    L(d, "M1178,376 H1418", C.line, 1.5);
+    const ans = part(4.1);
+    R(ans, 1184, 402, 230, 68, "#e2efe8", { rx: 10, class: "ans", style: "fill:#e2efe8;stroke:var(--clean)" });
+    txt(ans, 1299, 428, "Final answer", 17, C.muted, { a: "middle" });
+    txt(ans, 1299, 456, "Yes / No", 24, C.clean, { a: "middle", w: 700 });
+
+    const note = (x, w, color, title, delay) => {
+      const p = part(delay);
+      R(p, x, 514, w, 136, C.panel, { rx: 12, style: "fill:var(--panel);stroke:" + color + ";stroke-width:1.5" });
+      txt(p, x + 18, 541, title, 19, color, { w: 700 });
+      return p;
+    };
+    const n1 = note(0, 468, C.clean, "Q1  Normalized best caption match (n)", 4.3);
+    txt(n1, 18, 567, "Gain = 1 + n^{3} if n^{3} > 0.5; else 1", 17);
+    [["Dog", 0.95, "1.86×", C.clean, 596], ["Grass", 0.40, "1.00×", C.van, 626]].forEach(r => {
+      txt(n1, 18, r[4], r[0] + "   n = " + r[1].toFixed(2), 17);
+      R(n1, 170, r[4] - 12, 186, 13, "var(--line)", { rx: 4 });
+      R(n1, 170, r[4] - 12, 186 * r[1], 13, r[3], { rx: 4, class: "gbar" });
+      txt(n1, 440, r[4], r[2], 19, r[3], { a: "end", w: 700 });
+    });
+    const n2 = note(487, 468, C.noise, "Q2  Estimate the default features", 4.5);
+    ["Average the encoder outputs on 32 noise images.", "Corrected features = re-weighted features",
+     "− 0.1 × noise-feature mean (released code)"].forEach((l, i) => txt(n2, 505, 570 + i * 27, l, 17));
+    const n3 = note(973, 467, C.pert, "Q3  Expose unreliable features", 4.7);
+    ["Adam reduces caption similarity (30 steps).", "Released: image + 12 × delta, abs(delta) <= 0.14."]
+      .forEach((l, i) => txt(n3, 991, 570 + i * 27, l, 17));
+    txt(n3, 991, 624, "Bound permits large changes; size unmeasured.", 17, C.muted);
     return g;
   }
 
@@ -546,8 +628,8 @@
     }
     op(S.labels, step === 1 ? 0.25 : 1);
     op(S.vanLabel, step === 1 ? 1 : 0);
-    op(S.eq, fin ? 1 : 0);
-    S.eq.style.transition = instant ? "none" : "opacity .8s";
+    S.eq.style.display = fin ? "" : "none";
+    S.eq.classList.toggle("on", fin && !instant);
 
     const key = LENS[step];
     for (const k in S.lens) S.lens[k].g.style.display = k === key ? "" : "none";
@@ -579,24 +661,28 @@
   }
 
   Deck.slide({
-    n: 4, seconds: 140,
+    n: 4, seconds: 120,
     kicker: "Key work · SHIELD",
     title: "Three cross-examinations, then contrast the testimonies",
     cite: "Huang et al., ICLR 2026, §3.2, Eqs. 4–16 · released code github.com/hukcc/SHIELD @0a60786 (POPE launcher settings)",
     steps: 7,
-    html: "<style>#s4 .body svg{display:block;width:100%;height:100%;overflow:visible}</style>" +
+    html: "<style>#s4 .body svg{display:block;width:100%;height:100%;overflow:visible}" +
+      "#s4 .ov.on .p{animation:s4-in .55s backwards} @keyframes s4-in{from{opacity:0;transform:translateY(12px)}}" +
+      "#s4 .ov.on .gbar{transform-box:fill-box;transform-origin:left;animation:s4-bar 1s 4.6s cubic-bezier(.3,0,.2,1) backwards} @keyframes s4-bar{from{transform:scaleX(0)}}" +
+      "#s4 .ov .band{stroke-width:1.5;animation:s4-glow 2s ease-in-out infinite} #s4 .ov .ans{stroke-width:2;animation:s4-glow 2s ease-in-out infinite}" +
+      "@keyframes s4-glow{50%{stroke-width:6}}</style>" +
       "<div class='body'><svg viewBox='0 0 1440 650' id='s4-svg'></svg></div>",
     init(el) {
       const svg = el.querySelector("#s4-svg");
       const S = el._s4 = { lens: {} };
       buildDiagram(svg, S);
       T(svg, 640, 640, "drawings and toy values are illustrative, not measured", 18, C.muted, { a: "middle" });
-      S.eq = finalEq(svg);
       S.lens.q1 = lensQ1(svg);
       S.lens.q2 = lensQ2(svg);
       S.lens.cap = lensCap(svg);
       S.lens.q3 = lensQ3(svg);
       S.lens.dec = lensDec(svg);
+      S.eq = overview(svg);
     },
     onStep
   });
